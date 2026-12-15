@@ -1,0 +1,39 @@
+import { SITE, absoluteUrl } from "@/lib/site";
+import { categories } from "@/lib/products";
+import { posts } from "@/lib/blog";
+
+export const revalidate = 86400;
+
+export async function GET() {
+  const lines = [
+    `# ${SITE.name}`,
+    "",
+    `> ${SITE.name} (${SITE.domain}) is a quotation-based B2B website for aviation and aircraft spare parts. Buyers submit a request for quote with a part number and quantity; there is no online checkout and no fixed pricing.`,
+    "",
+    "## Business context",
+    "- Model: request-for-quote (RFQ) and inquiry handling for aircraft and engine spare parts.",
+    "- Availability, condition, certification paperwork and manufacturer relationships are confirmed per quotation, not assumed from the website.",
+    `- Contact: ${SITE.contact.email}`,
+    "",
+    "## Main pages",
+    `- [Home](${absoluteUrl("/")})`,
+    `- [Products](${absoluteUrl("/categories")})`,
+    `- [Request a Quote](${absoluteUrl("/request-a-quote")})`,
+    `- [Quality and Compliance](${absoluteUrl("/quality-compliance")})`,
+    `- [Industries We Serve](${absoluteUrl("/industries")})`,
+    `- [FAQ](${absoluteUrl("/faq")})`,
+    `- [Contact Us](${absoluteUrl("/contact-us")})`,
+    "",
+    "## Product categories",
+    ...categories.map((c) => `- [${c.name}](${absoluteUrl(`/categories/${c.slug}`)}): ${c.short}`),
+    "",
+    "## Articles",
+    ...posts.map((p) => `- [${p.title}](${absoluteUrl(`/resources/${p.slug}`)}): ${p.description}`),
+    "",
+    "## Machine-readable",
+    `- [XML sitemap index](${absoluteUrl("/sitemap.xml")})`,
+    `- [HTML sitemap](${absoluteUrl("/html-sitemap")})`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

@@ -1,0 +1,101 @@
+import {
+  Activity,
+  Bolt,
+  Boxes,
+  Compass,
+  Cpu,
+  Disc,
+  Droplets,
+  Fan,
+  Flame,
+  Fuel,
+  Gauge,
+  Layers,
+  Package,
+  Plane,
+  Radio,
+  Settings,
+  ShieldCheck,
+  Sliders,
+  Wrench,
+  Zap,
+  type LucideProps,
+} from "lucide-react";
+import type { ComponentType } from "react";
+
+const ICON_MAP: Record<string, ComponentType<LucideProps>> = {
+  // By icon name
+  plane: Plane,
+  cog: Fan,
+  fan: Fan,
+  fuel: Fuel,
+  cpu: Cpu,
+  gauge: Gauge,
+  wrench: Wrench,
+  zap: Zap,
+  flame: Flame,
+  settings: Settings,
+  package: Package,
+  shield: ShieldCheck,
+  droplets: Droplets,
+  disc: Disc,
+  sliders: Sliders,
+  radio: Radio,
+  activity: Activity,
+  compass: Compass,
+  layers: Layers,
+  boxes: Boxes,
+  bolt: Bolt,
+  // By category slug
+  "hot-stock": Flame,
+  "turbine-engine-components": Fan,
+  "aircraft-spare-parts": Plane,
+  "fuel-system-components": Fuel,
+  "hydraulic-components": Droplets,
+  "electrical-components": Zap,
+  "avionics-components": Cpu,
+  "engine-accessories": Wrench,
+  "aircraft-consumables": Package,
+  // By product type slug
+  "turbines-and-turbine-components": Fan,
+  "general-parts": Boxes,
+  "engine-assemblies": Settings,
+  "gas-turbine-components": Flame,
+  "air-compressors": Activity,
+  "sensors-and-probes": Gauge,
+  "i-o-modules-and-boards": Cpu,
+  "gauges-and-switches": Sliders,
+  "instruments-and-laboratory-equipment": Compass,
+  transmitters: Radio,
+  "monitoring-systems": Activity,
+  "plcs-and-controllers": Cpu,
+  pumps: Droplets,
+  bearings: Disc,
+  couplings: Layers,
+  "shafts-and-hardware": Wrench,
+  "gearboxes-and-gear-units": Settings,
+  "filters-and-elements": Layers,
+  "fasteners-and-hardware": Wrench,
+  tubing: Layers,
+  "fittings-and-adapters": Wrench,
+  actuators: Sliders,
+  "solenoid-valves": Sliders,
+  "control-valves": Sliders,
+  "relief-and-safety-valves": ShieldCheck,
+  motors: Bolt,
+  "relays-and-protection": ShieldCheck,
+  "power-supplies": Zap,
+  "drives-and-vfds": Bolt,
+};
+
+export function CategoryIcon({
+  name,
+  className = "h-6 w-6",
+}: {
+  name?: string | null;
+  className?: string;
+}) {
+  const key = (name ?? "").toLowerCase().trim();
+  const Icon = ICON_MAP[key] ?? Package;
+  return <Icon className={className} aria-hidden="true" />;
+}

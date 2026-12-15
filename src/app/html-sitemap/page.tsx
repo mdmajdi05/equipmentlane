@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { categories } from "@/lib/products";
+import { STATIC_ROUTES } from "@/lib/routes";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Sitemap | EquipmentLane",
+  description: "Browse every main page and product category on EquipmentLane: company information, quality, industries, resources and aircraft parts categories.",
+  path: "/html-sitemap",
+});
+
+export default function HtmlSitemap() {
+  return (
+    <div className="container-page py-12">
+      <h1>Sitemap</h1>
+      <div className="mt-8 grid gap-10 md:grid-cols-2">
+        <section>
+          <h2>Pages</h2>
+          <ul className="mt-3 space-y-2">
+            {STATIC_ROUTES.map((r) => (
+              <li key={r.path}><Link href={r.path} className="text-steel hover:text-amber-600">{r.label}</Link></li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2>Product categories</h2>
+          <ul className="mt-3 space-y-2">
+            {categories.map((c) => (
+              <li key={c.slug}><Link href={`/categories/${c.slug}`} className="text-steel hover:text-amber-600">{c.name}</Link></li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-slate-muted">Individual part pages are listed inside each category.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
