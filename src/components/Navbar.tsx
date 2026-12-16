@@ -225,7 +225,7 @@ export function Navbar({ categories }: { categories: Cat[] }) {
           {mega && (
             <div
               id="mega-products"
-              className="absolute left-0 top-full pt-2 w-[780px] z-50"
+              className="absolute left-0 top-full pt-2 w-[580px] z-50"
             >
               <div className="overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl">
                 <div className="grid grid-cols-[240px_1fr]">

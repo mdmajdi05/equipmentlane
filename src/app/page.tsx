@@ -16,6 +16,13 @@ import {
   Plane,
   Search,
   ShieldCheck,
+  Star,
+  Truck,
+  Wrench,
+  Zap,
+  Building2,
+  HelpCircle,
+  Users,
 } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { QuoteButton } from "@/components/QuoteButton";
@@ -102,6 +109,110 @@ const REQUEST_CHECKLIST = [
     icon: Plane,
     title: "Platform & Destination",
     desc: "Include aircraft or engine type and delivery country so logistics are quoted upfront.",
+  },
+];
+
+const FEATURED_PRODUCTS = [
+  {
+    partNumber: "L250-2369F",
+    name: "Turbine Blade - 1st Stage",
+    brand: "GE",
+    category: "Turbine Parts",
+    condition: "New / OEM",
+    description: "First stage turbine blade for GE LM2500/6000 gas turbines. Verified material traceability and dimensional inspection.",
+  },
+  {
+    partNumber: "B9904-041",
+    name: "EG10P Actuator",
+    brand: "Woodward",
+    category: "Valves & Actuators",
+    condition: "Overhauled",
+    description: "Woodward EG10P hydraulic actuator for fuel control systems. Fully tested with certification paperwork.",
+  },
+  {
+    partNumber: "3BSE031151R1",
+    name: "Control Module PM864A",
+    brand: "ABB",
+    category: "Automation & Controls",
+    condition: "Refurbished",
+    description: "ABB Advant Controller PM864A processor module. Bench tested with firmware verification.",
+  },
+  {
+    partNumber: "3500/42M",
+    name: "Proximity Monitor Module",
+    brand: "Bently Nevada",
+    category: "Instrumentation",
+    condition: "New / OEM",
+    description: "Bently Nevada 3500/42M proximity transducer monitor for vibration monitoring systems.",
+  },
+];
+
+const SUPPORTED_OEMS = [
+  { name: "GE", logo: "GE", partsCount: "38,006", description: "Gas Turbines & Plant Hardware" },
+  { name: "Siemens", logo: "Siemens", partsCount: "12,450", description: "Power Generation & Compressors" },
+  { name: "Pratt & Whitney", logo: "P&W", partsCount: "3,227", description: "Aeroderivative & Aviation" },
+  { name: "Woodward", logo: "Woodward", partsCount: "883", description: "Actuators & Controls" },
+  { name: "ABB", logo: "ABB", partsCount: "1,901", description: "Controllers, Valves & Motors" },
+  { name: "Honeywell", logo: "Honeywell", partsCount: "1,984", description: "I/O Modules & Plant Controls" },
+  { name: "Bently Nevada", logo: "Bently", partsCount: "429", description: "3500 Rack & Vibration Monitors" },
+  { name: "Flender", logo: "Flender", partsCount: "4,563", description: "Gearboxes, Bearings & Couplings" },
+];
+
+const ENGINEERING_SERVICES = [
+  {
+    icon: PackageCheck,
+    title: "OEM & Aftermarket Sourcing",
+    desc: "Genuine OEM parts and qualified aftermarket alternatives for GE, Siemens, P&W, and other major OEM platforms.",
+    cta: "Request Parts",
+    href: "/request-a-quote",
+  },
+  {
+    icon: Wrench,
+    title: "Component Repair Management",
+    desc: "Coordinate testing, repair, and refurbishment for actuators, servo valves, pumps, and control cards via specialist workshops.",
+    cta: "Discuss Repair",
+    href: "/contact-us",
+  },
+  {
+    icon: Zap,
+    title: "Legacy Hardware Support",
+    desc: "Sourcing for obsolete control hardware including GE Speedtronic Mark V/VI, Bently Nevada 3500, and Allen-Bradley systems.",
+    cta: "Find Legacy Parts",
+    href: "/categories",
+  },
+  {
+    icon: Truck,
+    title: "Outage Readiness Planning",
+    desc: "Frame-specific critical spares lists, min/max stocking guidance, and buffer-stock planning ahead of major inspections.",
+    cta: "Plan Outage",
+    href: "/contact-us",
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "The transparent condition grading and technical cross-verification saved our outage planning team hours of back-and-forth. We secured critical gas turbine spares ahead of schedule.",
+    author: "Rajeshwari Kulkarni",
+    role: "Plant Maintenance Head",
+    company: "Apex Power & Forgings",
+    rating: 5,
+    parts: "GE LM2500 Components",
+  },
+  {
+    quote: "Every vibration monitor and Bently Nevada rack module we sourced arrived with verifiable traceability and inspection documentation. Zero counterfeit guesswork—our reliability audit team had complete confidence.",
+    author: "David Callahan",
+    role: "Metrology & QA Supervisor",
+    company: "Great Lakes Turbine Lab",
+    rating: 5,
+    parts: "Bently Nevada 3500 Series",
+  },
+  {
+    quote: "Being able to consolidate Siemens engine assemblies, ABB controllers, and Woodward actuator spares in one verified export shipment keeps our turbine turnaround schedule completely predictable.",
+    author: "Claire Beaumont",
+    role: "Lead Procurement Engineer",
+    company: "Lyon Energy Services",
+    rating: 5,
+    parts: "Multi-OEM Turbine Spares",
   },
 ];
 
@@ -400,6 +511,164 @@ export default async function HomePage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="container-page py-16">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Catalogue</p>
+            <h2 className="mt-1">Featured products</h2>
+          </div>
+          <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel hover:text-amber-600">
+            All products <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURED_PRODUCTS.map((product) => (
+            <Link
+              key={product.partNumber}
+              href={`/products/${product.partNumber.toLowerCase()}`}
+              className="card-box group flex flex-col p-6"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="rounded-full bg-amber-100/80 px-3 py-1 text-xs font-semibold text-amber-600">
+                  {product.brand}
+                </span>
+                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy">
+                  {product.condition}
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-navy group-hover:text-steel">{product.name}</h3>
+              <p className="mt-2 text-sm text-slate-muted line-clamp-2">{product.category}</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-ink/70 line-clamp-3">{product.description}</p>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="text-xs font-mono text-steel">{product.partNumber}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600">
+                  View details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Supported OEMs & Brands */}
+      <section className="border-y border-slate-line bg-mist py-16 md:py-20">
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Supported OEMs</p>
+            <h2 className="mt-2">Trusted industrial brands</h2>
+            <p className="mt-3 text-base text-slate-muted">
+              Major OEM and industrial manufacturers spanning gas turbines, rotating equipment, automation controls, instrumentation, and flow control.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SUPPORTED_OEMS.map((oem) => (
+              <Link
+                key={oem.name}
+                href={`/brands/${oem.name.toLowerCase().replace(/[&.]/g, "").replace(/\s+/g, "-")}`}
+                className="card-box group flex flex-col p-6 text-center transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
+              >
+                <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
+                  {oem.logo}
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-navy group-hover:text-steel">{oem.name}</h3>
+                <p className="mt-1.5 text-sm text-slate-muted">{oem.description}</p>
+                <p className="mt-3 text-xs font-semibold text-amber-600">{oem.partsCount} listed parts</p>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link href="/brands" className="btn-secondary !rounded-full inline-flex items-center gap-2">
+              View all brands <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering Services */}
+      <section className="container-page py-16 md:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Engineering Support</p>
+          <h2 className="mt-2">Services beyond the catalogue</h2>
+          <p className="mt-3 text-base text-slate-muted">
+            Dedicated technical sourcing, legacy hardware support, repair management, and scheduled maintenance coordination.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ENGINEERING_SERVICES.map((service) => (
+            <div
+              key={service.title}
+              className="group rounded-2xl border border-slate-line bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-amber shadow-sm transition-colors group-hover:bg-amber group-hover:text-navy-900">
+                <service.icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 text-lg font-semibold text-navy">{service.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-muted">{service.desc}</p>
+              <Link
+                href={service.href}
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600"
+              >
+                {service.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Customer Testimonials */}
+      <section className="border-y border-slate-line bg-navy py-16 text-white md:py-20">
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber">Verified Buyer Reviews</p>
+            <h2 className="mt-2 !text-white">Trusted by plant engineers &amp; procurement teams</h2>
+            <p className="mt-3 text-base text-white/80">
+              See how power generation, oil &amp; gas, and industrial MRO teams avoid unplanned downtime with verified OEM spares.
+            </p>
+            <div className="mt-4 flex items-center justify-center gap-2 text-amber">
+              <span className="font-display text-2xl font-bold">4.9</span>
+              <span className="text-white/60">/ 5</span>
+              <span className="text-white/60">•</span>
+              <span className="text-white/60">1,200+ Verified Orders</span>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {TESTIMONIALS.map((testimonial, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm"
+              >
+                <div className="flex items-center gap-1">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber text-amber" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="mt-4 text-base leading-7 text-white/90">"{testimonial.quote}"</p>
+                <div className="mt-6 flex items-center gap-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber/20 text-amber font-semibold">
+                    {testimonial.author.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-white">{testimonial.author}</p>
+                    <p className="text-xs text-white/70">{testimonial.role} · {testimonial.company}</p>
+                    <p className="text-xs text-amber/80">{testimonial.parts}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <QuoteButton className="btn-primary !rounded-full !px-8" />
           </div>
         </div>
       </section>
