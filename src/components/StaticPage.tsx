@@ -24,7 +24,7 @@ export function StaticPage({ page, children }: { page: PageContent; children?: R
           {page.sections.map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
-              {s.body.map((p) => <p key={p}>{p}</p>)}
+              {s.body.map((p, i) => <p key={`paragraph-${i}-${p}`}>{p}</p>)}
             </section>
           ))}
           {children}

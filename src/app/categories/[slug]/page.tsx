@@ -110,9 +110,9 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
                 <p className="mt-3 max-w-2xl text-base text-slate-muted md:text-lg">{cat.short}</p>
                 {cat.subcategories.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {cat.subcategories.slice(0, 6).map((sub) => (
+                    {cat.subcategories.slice(0, 6).map((sub, i) => (
                       <span
-                        key={sub}
+                        key={`subcategory-${i}-${sub}`}
                         className="rounded-full border border-slate-line bg-white px-3 py-1 text-xs font-medium text-navy"
                       >
                         {sub}

@@ -119,37 +119,26 @@ const LINKS = [
   { href: "/about-us", label: "About" },
   { href: "/blogs", label: "Blogs" },
   { href: "/contact-us", label: "Contact" },
-  
 ];
 
+const ICONS = {
+  flame: Flame,
+  fan: Fan,
+  plane: Plane,
+  cpu: Cpu,
+  wrench: Wrench,
+  droplets: Droplets,
+  zap: Zap,
+  package: Package,
+  settings: Settings,
+  shield: ShieldCheck,
+  file: FileText,
+  layers: Layers,
+};
+
 function MegaIcon({ name }: { name: MegaItem["icon"] }) {
-  const cls = "h-4 w-4";
-  switch (name) {
-    case "flame":
-      return <Flame className={cls} />;
-    case "fan":
-      return <Fan className={cls} />;
-    case "plane":
-      return <Plane className={cls} />;
-    case "cpu":
-      return <Cpu className={cls} />;
-    case "wrench":
-      return <Wrench className={cls} />;
-    case "droplets":
-      return <Droplets className={cls} />;
-    case "zap":
-      return <Zap className={cls} />;
-    case "package":
-      return <Package className={cls} />;
-    case "settings":
-      return <Settings className={cls} />;
-    case "shield":
-      return <ShieldCheck className={cls} />;
-    case "file":
-      return <FileText className={cls} />;
-    default:
-      return <Layers className={cls} />;
-  }
+  const Icon = ICONS[name];
+  return <Icon className="h-4 w-4" />;
 }
 
 export function Navbar({ categories }: { categories: Cat[] }) {
@@ -186,7 +175,7 @@ export function Navbar({ categories }: { categories: Cat[] }) {
       </div>
 
       <nav aria-label="Primary" className="container-page flex h-20 items-center justify-between gap-4">
-        <Link href="/" onClick={close} className="flex items-center shrink-0">
+        <Link href="/" onClick={close} className="flex shrink-0 items-center">
           <Image
             src="/logo.svg"
             alt="EquipmentLane logo"
@@ -197,160 +186,151 @@ export function Navbar({ categories }: { categories: Cat[] }) {
           />
         </Link>
 
-      <ul className="hidden items-center gap-6 text-sm font-medium lg:flex">
-        <li >
+        <ul className="hidden items-center gap-6 text-sm font-medium lg:flex">
+          <li>
             <Link href="/" className="py-2 text-navy hover:text-steel">
               Home
             </Link>
           </li>
-        <li
-          className="relative"
-          onMouseEnter={() => setMega(true)}
-          onMouseLeave={() => setMega(false)}
-        >
-          <button
-            type="button"
-            aria-expanded={mega}
-            aria-controls="mega-products"
-            onClick={() => setMega((v) => !v)}
-            className={`inline-flex items-center gap-1.5 border-b-2 py-2 transition-colors ${mega
-                ? "border-amber text-amber-600"
-                : "border-transparent text-navy hover:text-steel"
+          <li className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+            <button
+              type="button"
+              aria-expanded={mega}
+              aria-controls="mega-products"
+              onClick={() => setMega((v) => !v)}
+              className={`inline-flex items-center gap-1.5 border-b-2 py-2 transition-colors ${
+                mega ? "border-amber text-amber-600" : "border-transparent text-navy hover:text-steel"
               }`}
-          >
-            Parts &amp; Products
-            <ChevronDown className={`h-4 w-4 transition-transform ${mega ? "rotate-180" : ""}`} />
-          </button>
-
-          {mega && (
-            <div
-              id="mega-products"
-              className="absolute left-0 top-full pt-2 w-[580px] z-50"
             >
-              <div className="overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl">
-                <div className="grid grid-cols-[240px_1fr]">
-                  <div className="border-r border-slate-line bg-mist/70 p-3 space-y-1">
-                    {MEGA_TABS.map((tab) => {
-                      const isActive = tab.id === activeTab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onMouseEnter={() => setActiveTabId(tab.id)}
-                          onClick={() => setActiveTabId(tab.id)}
-                          className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-all ${isActive
-                              ? "bg-white font-semibold text-amber-600 shadow-sm ring-1 ring-slate-line/70"
-                              : "text-navy hover:bg-white/70"
-                            }`}
-                        >
-                          <span>{tab.label}</span>
-                          <ChevronRight className={`h-4 w-4 ${isActive ? "text-amber-600" : "text-slate-muted"}`} />
-                        </button>
-                      );
-                    })}
-                  </div>
+              Parts &amp; Products
+              <ChevronDown className={`h-4 w-4 transition-transform ${mega ? "rotate-180" : ""}`} />
+            </button>
 
-                  <div className="p-6">
-                    <p className="text-xs font-bold uppercase tracking-wider text-amber-600">
-                      {activeTab.heading}
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-3">
-                      {activeTab.items.map((item) => (
-                        <Link
-                          key={item.title}
-                          href={item.href}
-                          onClick={close}
-                          className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-mist"
-                        >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600 transition-colors group-hover:bg-navy group-hover:text-white">
-                            <MegaIcon name={item.icon} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold text-navy group-hover:text-steel">
-                              {item.title}
+            {mega && (
+              <div id="mega-products" className="absolute -left-24 top-full z-50 w-[680px] pt-2 xl:-left-32 xl:w-[800px]">
+                <div className="overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl">
+                  <div className="grid grid-cols-[240px_1fr]">
+                    <div className="space-y-1 border-r border-slate-line bg-mist/70 p-3">
+                      {MEGA_TABS.map((tab) => {
+                        const isActive = tab.id === activeTab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onMouseEnter={() => setActiveTabId(tab.id)}
+                            onClick={() => setActiveTabId(tab.id)}
+                            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-all ${
+                              isActive
+                                ? "bg-white font-semibold text-amber-600 shadow-sm ring-1 ring-slate-line/70"
+                                : "text-navy hover:bg-white/70"
+                            }`}
+                          >
+                            <span>{tab.label}</span>
+                            <ChevronRight className={`h-4 w-4 ${isActive ? "text-amber-600" : "text-slate-muted"}`} />
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="p-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-amber-600">{activeTab.heading}</p>
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        {activeTab.items.map((item) => (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            onClick={close}
+                            className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-mist"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600 transition-colors group-hover:bg-navy group-hover:text-white">
+                              <MegaIcon name={item.icon} />
                             </span>
-                            <span className="mt-0.5 block text-xs text-slate-muted line-clamp-2">
-                              {item.desc}
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold text-navy group-hover:text-steel">{item.title}</span>
+                              <span className="mt-0.5 line-clamp-2 text-xs text-slate-muted">{item.desc}</span>
                             </span>
-                          </span>
-                        </Link>
-                      ))}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-line bg-mist/60 px-6 py-3 text-xs font-medium text-navy">
-                  <Link href="/categories/turbine-engine-components" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
-                    <Search className="h-3.5 w-3.5 text-amber-600" />
-                    Part-number search
-                  </Link>
-                  <Link href="/categories" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
-                    <Layers className="h-3.5 w-3.5 text-amber-600" />
-                    Browse by platform
-                  </Link>
-                  <Link href="/request-a-quote" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
-                    <Clock className="h-3.5 w-3.5 text-amber-600" />
-                    Request-based sourcing
-                  </Link>
-                  <Link href="/quality-compliance" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
-                    <Globe className="h-3.5 w-3.5 text-amber-600" />
-                    Documentation requests
-                  </Link>
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-line bg-mist/60 px-6 py-3 text-xs font-medium text-navy">
+                    <Link href="/categories/turbine-engine-components" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
+                      <Search className="h-3.5 w-3.5 text-amber-600" />
+                      Part-number search
+                    </Link>
+                    <Link href="/categories" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
+                      <Layers className="h-3.5 w-3.5 text-amber-600" />
+                      Browse by platform
+                    </Link>
+                    <Link href="/request-a-quote" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
+                      <Clock className="h-3.5 w-3.5 text-amber-600" />
+                      Request-based sourcing
+                    </Link>
+                    <Link href="/quality-compliance" onClick={close} className="inline-flex items-center gap-1.5 hover:text-steel">
+                      <Globe className="h-3.5 w-3.5 text-amber-600" />
+                      Documentation requests
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </li>
-
-        {LINKS.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="py-2 text-navy hover:text-steel">
-              {l.label}
-            </Link>
+            )}
           </li>
-        ))}
-      </ul>
 
-      <div className="flex items-center gap-3">
-        <QuoteButton className="btn-primary !rounded-full hidden sm:inline-flex" />
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-line px-3 py-2 text-sm font-medium text-navy lg:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav"
-          onClick={() => dispatch(setMobileNav(!mobileOpen))}
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          <span>{mobileOpen ? "Close" : "Menu"}</span>
-        </button>
-      </div>
-    </nav>
-
-      {
-    mobileOpen && (
-      <div id="mobile-nav" className="max-h-[80vh] overflow-y-auto border-t border-slate-line bg-white lg:hidden">
-        <ul className="container-page space-y-1 py-4 text-sm">
-          <li><Link href="/" onClick={close} className="block rounded-lg px-2 py-2 font-medium text-navy hover:bg-mist">Home</Link></li>
-          <li><Link href="/categories" onClick={close} className="block rounded-lg px-2 py-2 font-semibold text-navy hover:bg-mist">Parts &amp; Products</Link></li>
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/categories/${c.slug}`} onClick={close} className="block rounded-lg py-1.5 pl-5 pr-2 text-slate-muted hover:bg-mist hover:text-navy">
-                {c.name}
-              </Link>
-            </li>
-          ))}
           {LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={close} className="block rounded-lg px-2 py-2 font-medium text-navy hover:bg-mist">
+              <Link href={l.href} className="py-2 text-navy hover:text-steel">
                 {l.label}
               </Link>
             </li>
           ))}
-          <li className="pt-2"><QuoteButton className="btn-primary w-full !rounded-full" /></li>
         </ul>
-      </div>
-    )
-  }
-    </header >
+
+        <div className="flex items-center gap-3">
+          <QuoteButton className="btn-primary !rounded-full hidden sm:inline-flex" />
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-line px-3 py-2 text-sm font-medium text-navy lg:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => dispatch(setMobileNav(!mobileOpen))}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span>{mobileOpen ? "Close" : "Menu"}</span>
+          </button>
+        </div>
+      </nav>
+
+      {mobileOpen && (
+        <div id="mobile-nav" className="max-h-[80vh] overflow-y-auto border-t border-slate-line bg-white lg:hidden">
+          <ul className="container-page space-y-1 py-4 text-sm">
+            <li>
+              <Link href="/" onClick={close} className="block rounded-lg px-2 py-2 font-medium text-navy hover:bg-mist">Home</Link>
+            </li>
+            <li>
+              <Link href="/categories" onClick={close} className="block rounded-lg px-2 py-2 font-semibold text-navy hover:bg-mist">Parts &amp; Products</Link>
+            </li>
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/categories/${c.slug}`} onClick={close} className="block rounded-lg py-1.5 pl-5 pr-2 text-slate-muted hover:bg-mist hover:text-navy">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} onClick={close} className="block rounded-lg px-2 py-2 font-medium text-navy hover:bg-mist">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-2">
+              <QuoteButton className="btn-primary w-full !rounded-full" />
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

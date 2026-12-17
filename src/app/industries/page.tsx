@@ -31,8 +31,8 @@ export default function Page() {
                 <p className="mt-2 text-xs leading-relaxed text-slate-muted">{ind.description}</p>
                 {ind.keyParts?.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {ind.keyParts.slice(0, 4).map((kp) => (
-                      <span key={kp} className="rounded-lg bg-mist px-2 py-0.5 text-[11px] font-medium text-slate-ink">
+                    {ind.keyParts.slice(0, 4).map((kp, i) => (
+                      <span key={`key-part-${i}-${kp}`} className="rounded-lg bg-mist px-2 py-0.5 text-[11px] font-medium text-slate-ink">
                         {kp}
                       </span>
                     ))}

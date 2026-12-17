@@ -382,8 +382,8 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
         </thead>
         <tbody className="divide-y divide-slate-100">
           {rows.map((r, i) => (
-            <tr key={i} className="hover:bg-slate-50">
-              {r.map((c, j) => <td key={j} className="whitespace-pre-line break-words px-4 py-3 align-top">{c}</td>)}
+            <tr key={typeof r[0] === "string" ? `${r[0]}-${i}` : `row-${i}`} className="hover:bg-slate-50">
+              {r.map((c, j) => <td key={`${head[j] ?? "column"}-${j}`} className="whitespace-pre-line break-words px-4 py-3 align-top">{c}</td>)}
             </tr>
           ))}
         </tbody>
@@ -517,7 +517,9 @@ export default async function SeoDetailsPage() {
         <Table head={["Keyword", "Intent", "Priority", "Target page", "In title", "In description", "In H1", "In opening 100 words", "In URL slug", "Uses (density)"]}
           rows={keywords.map((k) => [
             k.term, k.intent, k.priority, k.targetPath,
-            ...[k.inTitle, k.inDescription, k.inH1, k.inOpening, k.inSlug].map((v, i) => <Badge key={i} value={v} />),
+            ...[k.inTitle, k.inDescription, k.inH1, k.inOpening, k.inSlug].map((v, i) => (
+              <Badge key={["title", "description", "h1", "opening", "slug"][i]} value={v} />
+            )),
             k.uses,
           ])} />
         <p className="mt-2">Competitors: {COMPETITORS.join(", ") || "none configured yet"}.</p>
@@ -581,7 +583,7 @@ export default async function SeoDetailsPage() {
         <Table head={["Term", "Meaning"]} rows={GUIDE} />
 
         <h2 className={h2}>Release and maintenance routine</h2>
-        <ol className={`${card} list-decimal space-y-2 pl-10`}>{ROUTINE.map((r) => <li key={r}>{r}</li>)}</ol>
+        <ol className={`${card} list-decimal space-y-2 pl-10`}>{ROUTINE.map((r, i) => <li key={`routine-${i}-${r}`}>{r}</li>)}</ol>
 
         <h2 className={h2}>Scope and ownership</h2>
         <p className={card}>This audit reads server-rendered HTML, response headers, sitemap entries and robots.txt. It has no search volume, ranking, backlink or browser-rendered data, so use Search Console, GA4 and PageSpeed Insights too. The SEO team owns copy, keyword mapping and metadata wording. Send technical fixes to developers with the URL, current value and expected value.</p>

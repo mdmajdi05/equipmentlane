@@ -47,9 +47,9 @@ export function CategoriesExplorerClient({
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {mainCategories.map((c) => (
+          {mainCategories.map((c,i) => (
             <Link
-              key={c.slug}
+              key={1000+i}
               href={`/categories/${c.slug}`}
               className="card-box group flex flex-col justify-between p-6"
             >
@@ -68,13 +68,10 @@ export function CategoriesExplorerClient({
                 <p className="mt-2 text-sm leading-relaxed text-slate-muted line-clamp-3">{c.short}</p>
                 {c.subcategories.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {c.subcategories.slice(0, 3).map((sub) => (
-                      <span
-                        key={sub}
-                        className="rounded-lg bg-mist px-2.5 py-1 text-[11px] font-medium text-slate-ink"
-                      >
+                    {c.subcategories.slice(0, 3).map((sub, i) => (
+                      <li key={`subcategory-${i}-${sub}`} className="truncate">
                         {sub}
-                      </span>
+                      </li>
                     ))}
                   </div>
                 )}
@@ -114,11 +111,10 @@ export function CategoriesExplorerClient({
                 key={g}
                 type="button"
                 onClick={() => setSelectedGroup(g)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  active
-                    ? "bg-navy text-white shadow-sm"
-                    : "border border-slate-line bg-white text-slate-ink hover:bg-mist"
-                }`}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${active
+                  ? "bg-navy text-white shadow-sm"
+                  : "border border-slate-line bg-white text-slate-ink hover:bg-mist"
+                  }`}
               >
                 {g}
               </button>

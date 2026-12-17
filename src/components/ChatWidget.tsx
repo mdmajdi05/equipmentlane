@@ -10,12 +10,13 @@ import { SITE, formattedAddress } from "@/lib/site";
 
 type Cat = { slug: string; name: string; short: string };
 type Action = { label: string; href?: string; quote?: { product?: string; mpn?: string } };
-type Msg = { from: "bot" | "me"; text: string; actions?: Action[] };
+type Msg = { id: string; from: "bot" | "me"; text: string; actions?: Action[] };
 
 const CHIPS = ["How do I request a quote?", "What should I include?", "Do you list prices?", "Contact sales"];
 const PN = /\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z0-9])[A-Z0-9][A-Z0-9-]{4,}\b/i;
+let nextMessageId = 1;
 
-function reply(input: string, cats: Cat[]): Msg {
+function reply(input: string, cats: Cat[]): Omit<Msg, "id"> {
   const t = input.toLowerCase().trim();
   const has = (...w: string[]) => w.some((x) => t.includes(x));
 
@@ -62,14 +63,18 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
   const [contactOpen, setContactOpen] = useState(false);
   const [text, setText] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Hi, I am the EquipmentLane assistant (automated). Ask about quotes, categories or documentation." },
+    { id: "message-0", from: "bot", text: "Hi, I am the EquipmentLane assistant (automated). Ask about quotes, categories or documentation." },
   ]);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, open]);
 
   function send(v: string) {
     if (!v.trim()) return;
-    setMsgs((m) => [...m, { from: "me", text: v }, reply(v, categories)]);
+    setMsgs((m) => [
+      ...m,
+      { id: `message-${nextMessageId++}`, from: "me", text: v },
+      { id: `message-${nextMessageId++}`, ...reply(v, categories) },
+    ]);
     setText("");
   }
 
@@ -176,19 +181,20 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
             </button>
           </header>
           <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm" aria-live="polite">
-            {msgs.map((m, i) => (
-              <div key={i} className={m.from === "me" ? "flex justify-end" : ""}>
+            {msgs.map((m) => (
+              <div key={m.id} className={m.from === "me" ? "flex justify-end" : ""}>
                 <div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${m.from === "me" ? "bg-navy text-white" : "bg-mist text-slate-ink"}`}>
                   <p>{m.text}</p>
                   {m.actions && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {m.actions.map((a) =>
-                        a.href ? (
-                          <Link key={a.label} href={a.href} onClick={() => setOpen(false)} className="rounded-lg border border-steel px-2.5 py-1 text-xs font-semibold text-steel hover:bg-steel hover:text-white">{a.label}</Link>
+                      {m.actions.map((a, actionIndex) => {
+                        const actionKey = `${a.href ?? "quote"}:${a.label}:${actionIndex}`;
+                        return a.href ? (
+                          <Link key={actionKey} href={a.href} onClick={() => setOpen(false)} className="rounded-lg border border-steel px-2.5 py-1 text-xs font-semibold text-steel hover:bg-steel hover:text-white">{a.label}</Link>
                         ) : (
-                          <button key={a.label} type="button" onClick={() => { dispatch(openQuoteMenu(a.quote)); }} className="rounded-lg bg-amber px-2.5 py-1 text-xs font-semibold text-navy-900 hover:bg-amber-600 hover:text-white">{a.label}</button>
-                        ),
-                      )}
+                          <button key={actionKey} type="button" onClick={() => { dispatch(openQuoteMenu(a.quote)); }} className="rounded-lg bg-amber px-2.5 py-1 text-xs font-semibold text-navy-900 hover:bg-amber-600 hover:text-white">{a.label}</button>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

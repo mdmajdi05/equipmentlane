@@ -4,7 +4,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
     <>
       {items.map((d, i) => (
         <script
-          key={i}
+          key={`${JSON.stringify(d)}-${i}`}
           type="application/ld+json"
           // Escape "<" so content can never close the script tag.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, "\\u003c") }}

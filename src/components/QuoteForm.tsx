@@ -66,7 +66,7 @@ export function QuoteForm({ productName = "", partNumber = "", inquiryType = "Re
       <div className="md:col-span-2">
         <label htmlFor="inquiryType" className="label">Inquiry type</label>
         <select {...field("inquiryType")} defaultValue={inquiryType}>
-          {INQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}
+          {INQUIRY_TYPES.map((t, i) => <option key={`inquiry-${i}-${t}`}>{t}</option>)}
         </select>
         {err("inquiryType")}
       </div>

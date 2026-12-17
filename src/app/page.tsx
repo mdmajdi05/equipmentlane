@@ -289,9 +289,9 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
+          {categories.map((c,i) => (
             <Link
-              key={c.slug}
+              key={10+i}
               href={`/categories/${c.slug}`}
               className="card-box group flex flex-col justify-between p-6"
             >
@@ -643,14 +643,14 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((testimonial, idx) => (
+            {TESTIMONIALS.map((testimonial) => (
               <div
-                key={idx}
+                key={testimonial.author}
                 className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm"
               >
                 <div className="flex items-center gap-1">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-amber text-amber" aria-hidden="true" />
+                    <Star key={`rating-${testimonial.author}-${i + 1}`} className="h-4 w-4 fill-amber text-amber" aria-hidden="true" />
                   ))}
                 </div>
                 <p className="mt-4 text-base leading-7 text-white/90">"{testimonial.quote}"</p>

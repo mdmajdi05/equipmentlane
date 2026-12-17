@@ -65,13 +65,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {post.sections.map((s) => (
             <section key={s.h2}>
               <h2>{s.h2}</h2>
-              {s.paragraphs.map((t) => (
-                <p key={t}>{t}</p>
+              {s.paragraphs.map((t, i) => (
+                <p key={`paragraph-${i}-${t}`}>{t}</p>
               ))}
-              {s.list && (
-                <ul className="mb-4 list-disc space-y-2 pl-6 leading-7">
-                  {s.list.map((li) => (
-                    <li key={li}>{li}</li>
+              {(s.list?.length ?? 0) > 0 && (
+                <ul className="list-disc space-y-2 pl-6 text-slate-ink">
+                  {s.list?.map((li, i) => (
+                    <li key={`list-item-${i}-${li}`}>{li}</li>
                   ))}
                 </ul>
               )}

@@ -327,7 +327,7 @@ export function ProductCatalogClient({
                     href={`/categories/${p.slug}`}
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-line bg-white py-2 text-xs font-semibold text-navy transition-colors hover:bg-mist"
                   >
-                    <span>View {p.name} details</span>
+                    <span>View</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <QuoteButton

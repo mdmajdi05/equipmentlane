@@ -102,12 +102,12 @@ export default async function AboutUsPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              {/*<div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
+              {/* <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
                 <p className="font-display text-2xl font-bold text-amber md:text-3xl">
                   {totalProducts.toLocaleString()}+
                 </p>
                 <p className="mt-1 text-xs font-medium text-white/75">Catalogued Part Numbers</p>
-              </div>*/}
+              </div> */}
               <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
                 <p className="font-display text-2xl font-bold text-amber md:text-3xl">100%</p>
                 <p className="mt-1 text-xs font-medium text-white/75">Quotation-Based Terms</p>
@@ -132,8 +132,8 @@ export default async function AboutUsPage() {
             <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Our Approach</p>
             <h2 className="mt-2">How we work</h2>
             <div className="mt-4 space-y-4 text-base leading-7 text-slate-ink/90">
-              {page.sections[0]?.body.map((p) => (
-                <p key={p}>{p}</p>
+              {page.sections[0]?.body.map((p, i) => (
+                <p key={`paragraph-${i}-${p}`}>{p}</p>
               ))}
             </div>
           </div>
