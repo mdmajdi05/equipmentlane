@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   title: "Aircraft & Turbine Parts Categories | EquipmentLane Catalogue",
   description: "Browse aircraft and turbine spare part categories: turbine components, avionics, fuel, hydraulic, electrical, engine accessories and consumables.",
   path: "/categories",
+  keywords: ["aircraft and turbine parts catalogue", "aircraft spare parts categories", "turbine components", "aviation parts catalogue"],
 });
 
 const faqs: FAQ[] = [

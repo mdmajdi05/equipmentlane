@@ -7,6 +7,7 @@ export const metadata = buildMetadata({
   title: "Sitemap | EquipmentLane",
   description: "Browse every main page and product category on EquipmentLane: company information, quality, industries, resources and aircraft parts categories.",
   path: "/html-sitemap",
+  keywords: ["EquipmentLane sitemap", "aircraft parts pages", "aviation parts categories"],
 });
 
 export default function HtmlSitemap() {

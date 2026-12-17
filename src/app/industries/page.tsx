@@ -6,7 +6,7 @@ import { industries } from "@/lib/products";
 import { buildMetadata } from "@/lib/seo";
 
 const page = PAGES.industries;
-export const metadata = buildMetadata({ title: page.metaTitle, description: page.metaDescription, path: page.path });
+export const metadata = buildMetadata({ title: page.metaTitle, description: page.metaDescription, path: page.path, keywords: page.keywords });
 
 export default function Page() {
   return (

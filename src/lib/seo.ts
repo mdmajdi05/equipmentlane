@@ -7,14 +7,16 @@ type PageMeta = {
   title: string; // aim for 50-60 chars
   description: string; // aim for 150-160 chars
   path: string;
+  keywords?: string[];
   noindex?: boolean;
 };
 
-export function buildMetadata({ title, description, path, noindex }: PageMeta): Metadata {
+export function buildMetadata({ title, description, path, keywords, noindex }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   return {
     title: { absolute: title },
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: url },
     robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
@@ -38,15 +40,15 @@ export const organizationLd = () => ({
   ...(SITE.contact.phone ? { telephone: SITE.contact.phone } : {}),
   ...(SITE.contact.address
     ? {
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: SITE.contact.address.street,
-          addressLocality: SITE.contact.address.city,
-          addressRegion: SITE.contact.address.region,
-          postalCode: SITE.contact.address.postalCode,
-          addressCountry: SITE.contact.address.country,
-        },
-      }
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: SITE.contact.address.street,
+        addressLocality: SITE.contact.address.city,
+        addressRegion: SITE.contact.address.region,
+        postalCode: SITE.contact.address.postalCode,
+        addressCountry: SITE.contact.address.country,
+      },
+    }
     : {}),
 });
 

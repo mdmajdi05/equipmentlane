@@ -36,6 +36,7 @@ export const metadata = buildMetadata({
   title: "Aircraft & Turbine Spare Parts Supplier | Request a Quote",
   description: "Request quotes for aircraft and turbine engine spare parts by part number. EquipmentLane confirms availability, condition and documentation in every quotation.",
   path: "/",
+  keywords: ["aircraft and turbine spare parts", "aircraft spare parts supplier", "turbine engine parts", "aviation parts quotation"],
 });
 
 const faqs: FAQ[] = [

@@ -45,6 +45,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
       title: `${cat.name} | Request a Quote`.slice(0, 60),
       description: `${cat.short} Browse listed part numbers and request a quote with your quantity and condition needs.`.slice(0, 160),
       path: n > 1 ? `/categories/${cat.slug}?page=${n}` : `/categories/${cat.slug}`,
+      keywords: [`${cat.name} parts`, `${cat.name} spare parts`, "aircraft and turbine parts catalogue"],
     });
   }
 
@@ -54,6 +55,9 @@ export async function generateMetadata({ params, searchParams }: Props) {
     title: `${p.name} | Request a Quote`.slice(0, 60),
     description: `Request a quote for ${p.name}. Send quantity, condition and documentation needs; availability and terms are confirmed in a written quotation.`.slice(0, 160),
     path: `/categories/${p.slug}`,
+    ...(!p.sample
+      ? { keywords: [p.name, p.mpn, p.category, ...(p.manufacturer ? [p.manufacturer] : [])] }
+      : {}),
     noindex: Boolean(p.sample),
   });
 }

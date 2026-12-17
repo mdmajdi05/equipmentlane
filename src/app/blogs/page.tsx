@@ -13,6 +13,7 @@ export const metadata = buildMetadata({
   title: "Blogs & Procurement Guides | EquipmentLane",
   description: page.metaDescription,
   path: "/blogs",
+  keywords: ["aviation parts procurement guides", "aircraft parts RFQ tips", "aircraft spare parts documentation", "aviation procurement resources"],
 });
 
 export default function BlogsPage() {

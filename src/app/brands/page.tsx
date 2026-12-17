@@ -6,7 +6,7 @@ import { brands } from "@/lib/products";
 import { buildMetadata } from "@/lib/seo";
 
 const page = PAGES.brands;
-export const metadata = buildMetadata({ title: page.metaTitle, description: page.metaDescription, path: page.path });
+export const metadata = buildMetadata({ title: page.metaTitle, description: page.metaDescription, path: page.path, keywords: page.keywords });
 
 export default function Page() {
   const topBrands = brands.slice(0, 24);

@@ -5,7 +5,7 @@ import { SITE, absoluteUrl } from "@/lib/site";
 // Keep /seo-details crawlable so crawlers can see its noindex response header.
 // CSS, JS and images are intentionally NOT blocked. Crawler behaviour is not guaranteed.
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/api/"];
+  const disallow = ["/api/","seo-detils"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },

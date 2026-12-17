@@ -25,6 +25,7 @@ export const metadata = buildMetadata({
   title: page.metaTitle,
   description: page.metaDescription,
   path: page.path,
+  keywords: page.keywords,
 });
 
 const SECTORS = [

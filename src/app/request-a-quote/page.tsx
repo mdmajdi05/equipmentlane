@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   title: "Request a Quote for Aircraft Parts | EquipmentLane",
   description: "Submit a request for quote for aircraft or engine spare parts. Provide the part number, quantity and condition; our sales team replies by email with terms.",
   path: "/request-a-quote",
+  keywords: ["aircraft parts quote", "aviation spare parts RFQ", "aircraft engine parts quotation", "request aircraft parts availability"],
 });
 
 const faqs: FAQ[] = [

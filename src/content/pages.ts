@@ -5,6 +5,7 @@ export type PageContent = {
   path: string;
   metaTitle: string; // 50-60 chars
   metaDescription: string; // 150-160 chars
+  keywords: string[];
   h1: string;
   intro: string;
   sections: Section[];
@@ -17,6 +18,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/about-us",
     metaTitle: "About EquipmentLane | Aviation Parts Sourcing Partner",
     metaDescription: "EquipmentLane handles aviation spare parts requests by quotation. See how we work with buyers, what we confirm before quoting, and how to start a request.",
+    keywords: ["aviation parts sourcing", "aircraft spare parts procurement", "aviation parts quotation", "EquipmentLane"],
     h1: "About EquipmentLane",
     schemaType: "AboutPage",
     intro: "EquipmentLane is a quotation-based sourcing website for aircraft and engine spare parts. Buyers send a part number and quantity; our sales team responds with availability, condition and commercial terms.",
@@ -54,6 +56,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/industries",
     metaTitle: "Industries We Serve | Aviation Parts Procurement Help",
     metaDescription: "Aviation spare parts requests for airlines, MROs, business aviation, cargo and helicopter operators, and distributors. See how each buyer uses our RFQ process.",
+    keywords: ["aviation parts procurement", "airline spare parts sourcing", "MRO aviation parts", "aircraft parts distributors"],
     h1: "Industries We Serve",
     intro: "Different operators buy parts differently. This page explains the buyer types we handle requests from and what each usually needs in a quotation.",
     sections: [
@@ -75,6 +78,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/quality-compliance",
     metaTitle: "Quality and Compliance | Aviation Parts Documentation",
     metaDescription: "How EquipmentLane approaches part traceability, condition and release documentation in aviation spare parts quotations. Confirmed per part, never assumed.",
+    keywords: ["aviation parts documentation", "aircraft part traceability", "FAA 8130-3", "EASA Form 1", "aviation parts compliance"],
     h1: "Quality and Compliance",
     intro: "In aviation, a part is only as useful as its paperwork. This page explains what documentation buyers commonly ask for and how we treat it in quotations.",
     sections: [
@@ -94,6 +98,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/contact-us",
     metaTitle: "Contact EquipmentLane | Aviation Parts Sales Team Email",
     metaDescription: "Contact the EquipmentLane sales team about aircraft spare parts, availability and quotations. Email or submit a request with your part number and quantity.",
+    keywords: ["contact aircraft parts supplier", "aviation parts quote", "aircraft spare parts availability", "EquipmentLane contact"],
     h1: "Contact Our Sales Team",
     schemaType: "ContactPage",
     intro: "The fastest way to reach us is a request for quote with the part number and quantity. For general questions, email the sales team.",
@@ -113,6 +118,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/brands",
     metaTitle: "Brands and Manufacturers | Aviation Part Number Reference",
     metaDescription: "Manufacturer names on EquipmentLane identify part numbers only. Learn how we handle OEM and alternate part numbers and how to request a specific brand.",
+    keywords: ["aviation parts manufacturers", "aircraft OEM part numbers", "aircraft alternate part numbers", "aviation parts brands"],
     h1: "Brands and Manufacturers",
     intro: "Manufacturer names appear on this site only to identify a part number. They do not imply an authorization, partnership or endorsement.",
     sections: [
@@ -131,6 +137,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/faq",
     metaTitle: "Aviation Parts RFQ FAQ | Quotes, Documents, Lead Times",
     metaDescription: "Answers to common questions about requesting aircraft spare parts quotes: part numbers, condition, documents, lead times and how the RFQ process works.",
+    keywords: ["aircraft parts RFQ FAQ", "aviation spare parts quotation", "aircraft parts lead times", "aircraft part documentation"],
     h1: "Frequently Asked Questions",
     intro: "Short answers to the questions buyers ask most about the quotation process.",
     sections: [],
@@ -146,6 +153,7 @@ export const PAGES: Record<string, PageContent> = {
     path: "/resources",
     metaTitle: "Aviation Parts Procurement Guides | EquipmentLane RFQ Tips",
     metaDescription: "Practical guidance for buying aircraft spare parts by RFQ: what to put in a request, how to read part conditions, and which release documents buyers ask for.",
+    keywords: ["aviation parts procurement guides", "aircraft parts RFQ", "aircraft part conditions", "aviation release documents"],
     h1: "Procurement Resources",
     intro: "Short guides for buyers preparing a parts request.",
     sections: [

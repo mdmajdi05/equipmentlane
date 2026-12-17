@@ -29,6 +29,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
     title: `${cat.name} | Request a Quote`.slice(0, 60),
     description: `${cat.short} Browse listed part numbers and request a quote with your quantity and condition needs.`.slice(0, 160),
     path: n > 1 ? `/categories/${cat.slug}?page=${n}` : `/categories/${cat.slug}`,
+    keywords: [`${cat.name} parts`, `${cat.name} spare parts`, "aircraft and turbine parts catalogue"],
   });
 }
 

@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title} | ${SITE.name}`,
     description: post.description,
     path: `/blogs/${post.slug}`,
+    keywords: [post.title, post.category, "aviation parts procurement"],
   });
 }
 
