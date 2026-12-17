@@ -101,12 +101,12 @@ export default async function AboutUsPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
+              {/*<div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
                 <p className="font-display text-2xl font-bold text-amber md:text-3xl">
                   {totalProducts.toLocaleString()}+
                 </p>
                 <p className="mt-1 text-xs font-medium text-white/75">Catalogued Part Numbers</p>
-              </div>
+              </div>*/}
               <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
                 <p className="font-display text-2xl font-bold text-amber md:text-3xl">100%</p>
                 <p className="mt-1 text-xs font-medium text-white/75">Quotation-Based Terms</p>
