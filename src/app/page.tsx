@@ -574,7 +574,7 @@ export default async function HomePage() {
                 href={`/brands/${oem.name.toLowerCase().replace(/[&.]/g, "").replace(/\s+/g, "-")}`}
                 className="card-box group flex flex-col p-6 text-center transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
               >
-                <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
+                <div className="flex h-16 w-24 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
                   {oem.logo}
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-navy group-hover:text-steel">{oem.name}</h3>
