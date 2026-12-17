@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE, absoluteUrl } from "@/lib/site";
 
-// Public crawlers (search and AI) are allowed; only non-content endpoints are disallowed.
+// Public crawlers (search and AI) are allowed; only API endpoints are disallowed.
+// Keep /seo-details crawlable so crawlers can see its noindex response header.
 // CSS, JS and images are intentionally NOT blocked. Crawler behaviour is not guaranteed.
 export default function robots(): MetadataRoute.Robots {
   const disallow = ["/api/"];
