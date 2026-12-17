@@ -6,7 +6,7 @@ export const SITE = {
   tagline: "Aviation spare parts sourcing by quotation",
   contact: {
     email: "sales@equipmentlane.com",
-    phone: "+1 (305) 555-0194",
+    phone: "+17137660381",
     address: {
       street: "7800 NW 25th Street, Suite 210",
       city: "Doral",
