@@ -124,7 +124,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           collectionLd(
             cat.name,
             `/categories/${cat.slug}`,
-            products.map((p) => ({ name: p.name, path: `/product/${p.slug}` })),
+            products.map((p) => ({ name: p.name, path: `/categories/${p.slug}` })),
           ),
           faqLd(faqs),
         ]}

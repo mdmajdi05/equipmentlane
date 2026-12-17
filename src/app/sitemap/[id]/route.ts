@@ -49,7 +49,7 @@ export async function GET(
     ];
   } else {
     const slugs = await getSlugChunk(chunkId - 1, SITEMAP_CHUNK_SIZE);
-    urls = slugs.map((slug) => urlEntry(absoluteUrl(`/product/${slug}`), defaultLastmod, 0.5));
+    urls = slugs.map((slug) => urlEntry(absoluteUrl(`/categories/${slug}`), defaultLastmod, 0.5));
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;

@@ -52,8 +52,8 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const p = await getProductBySlug(slug);
   if (!p) return {};
   return buildMetadata({
-    title: `${p.name} | Request a Quote`.slice(0, 60),
-    description: `Request a quote for ${p.name}. Send quantity, condition and documentation needs; availability and terms are confirmed in a written quotation.`.slice(0, 160),
+    title: `${p.mpn} ${p.name} | Request a Quote`.slice(0, 60),
+    description: `Request a quote for part ${p.mpn} (${p.name}). Availability, condition and documentation are confirmed in writing.`.slice(0, 160),
     path: `/categories/${p.slug}`,
     ...(!p.sample
       ? { keywords: [p.name, p.mpn, p.category, ...(p.manufacturer ? [p.manufacturer] : [])] }

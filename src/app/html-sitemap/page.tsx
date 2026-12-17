@@ -14,6 +14,9 @@ export default function HtmlSitemap() {
   return (
     <div className="container-page py-12">
       <h1>Sitemap</h1>
+      <p className="mt-3 max-w-3xl text-slate-muted">
+        Use this directory to find EquipmentLane’s company information, sourcing resources, and aircraft and turbine parts categories. Category pages list part numbers with available reference details; availability, condition, pricing, and documentation are confirmed when you request a quote. If you already have a part number, submit it with the quantity and any required condition or traceability documents so the sourcing team can review your request.
+      </p>
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <section>
           <h2>Pages</h2>
