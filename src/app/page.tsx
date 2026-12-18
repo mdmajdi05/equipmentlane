@@ -226,53 +226,88 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy text-white">
-        <div className="container-page grid items-center gap-10 py-16 md:grid-cols-[1.25fr_1fr] md:py-24">
+        {/* Decorative background: soft amber glow + subtle grid */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-amber/10 blur-3xl" />
+          <div className="absolute -bottom-40 -left-24 h-[24rem] w-[24rem] rounded-full bg-white/5 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
+        </div>
+
+        <div className="container-page relative grid items-center gap-12 py-16 md:grid-cols-[1.15fr_1fr] md:py-24 lg:gap-16">
+          {/* Left: copy */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-amber">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-amber backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber" />
               Aviation &amp; Turbine Spares by Quotation
             </span>
-            <h1 className="mt-5 !text-white">Start with the part number. We handle the sourcing.</h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80">
-              EquipmentLane takes requests for aircraft and turbine spares across {totalProducts.toLocaleString()}+ catalogued part numbers and answers with a written quotation: availability, condition and documentation, confirmed per part.
+
+            <h1 className="mt-5 !text-white md:!leading-[1.1]">
+              Start with the part number.{" "}
+              <span className="text-amber">We handle the sourcing.</span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+              Send us the part numbers you need for aircraft and turbine spares. You get a written
+              quotation back with availability, condition and documentation confirmed for each part.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <QuoteButton className="btn-primary !rounded-full !px-6" />
-              <Link href="/categories" className="btn-ghost-light !rounded-full !px-6">
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <QuoteButton className="btn-primary !rounded-full !px-7 !py-3 shadow-lg shadow-amber/20" />
+              <Link href="/categories" className="btn-ghost-light !rounded-full !px-7 !py-3">
                 Browse categories
               </Link>
             </div>
-            <div className="mt-8 flex flex-wrap gap-6 text-xs text-white/75">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-amber" />
-                {totalProducts.toLocaleString()}+ Part Numbers
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <FileCheck2 className="h-4 w-4 text-amber" />
-                FAA 8130-3 / EASA Form 1 / CoC
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-amber" />
-                Written Quotes Per Part
-              </span>
-            </div>
+
+            {/* Trust row */}
+            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+              {[
+                { icon: FileCheck2, title: "Traceable Paperwork", text: "FAA 8130-3 / EASA Form 1 / CoC" },
+                { icon: ShieldCheck, title: "Written Quotes", text: "Confirmed per part, in writing" },
+                { icon: CheckCircle2, title: "Condition Verified", text: "New, overhauled or serviceable" },
+              ].map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur transition hover:border-amber/40 hover:bg-white/10"
+                >
+                  <Icon className="h-5 w-5 text-amber" />
+                  <p className="mt-2 text-sm font-semibold text-white">{title}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-white/65">{text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/20 shadow-2xl">
-              <Image
-                src="/images/turbine-engine.jpg"
-                alt="Close-up of an aircraft turbine engine compressor section"
-                fill
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent" />
-              <p className="absolute bottom-4 left-5 text-xs font-semibold uppercase tracking-widest text-amber">
-                Engine &amp; turbine components
-              </p>
-            </div>
-          </div>
+          {/* Right: image */}
+          <div className="relative">
+  {/* Offset frame */}
+  <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-3xl border border-amber/30" />
+
+  <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/20 shadow-2xl md:aspect-[4/3]">
+    <Image
+      src="/images/turbine-parts.webp"
+      alt="Aircraft maintenance technician inspecting a turbine engine in a hangar"
+      fill
+      priority
+      sizes="(min-width: 768px) 45vw, 100vw"
+      className="object-cover object-center"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/10 to-transparent" />
+    <p className="absolute bottom-5 right-5 text-xs font-semibold uppercase tracking-widest text-amber">
+      Engine &amp; turbine components
+    </p>
+  </div>
+
+  {/* Floating card */}
+  <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:flex">
+    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber/15">
+      <FileCheck2 className="h-5 w-5 text-amber" />
+    </span>
+    <div>
+      <p className="text-sm font-semibold text-white">Documentation included</p>
+      <p className="text-xs text-white/65">Release certificates per part</p>
+    </div>
+  </div>
+</div>
         </div>
       </section>
 
@@ -289,9 +324,9 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c,i) => (
+          {categories.map((c, i) => (
             <Link
-              key={10+i}
+              key={10 + i}
               href={`/categories/${c.slug}`}
               className="card-box group flex flex-col justify-between p-6"
             >
@@ -313,6 +348,115 @@ export default async function HomePage() {
                 Browse parts <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="container-page py-16">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Catalogue</p>
+            <h2 className="mt-1">Featured products</h2>
+          </div>
+          <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel hover:text-amber-600">
+            All products <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURED_PRODUCTS.map((product) => (
+            <Link
+              key={product.partNumber}
+              href={`/products/${product.partNumber.toLowerCase()}`}
+              className="card-box group flex flex-col p-6"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="rounded-full bg-amber-100/80 px-3 py-1 text-xs font-semibold text-amber-600">
+                  {product.brand}
+                </span>
+                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy">
+                  {product.condition}
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-navy group-hover:text-steel">{product.name}</h3>
+              <p className="mt-2 text-sm text-slate-muted line-clamp-2">{product.category}</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-ink/70 line-clamp-3">{product.description}</p>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="text-xs font-mono text-steel">{product.partNumber}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600">
+                  View details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Supported OEMs & Brands */}
+      <section className="border-y border-slate-line bg-mist py-16 md:py-20">
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Supported OEMs</p>
+            <h2 className="mt-2">Trusted industrial brands</h2>
+            <p className="mt-3 text-base text-slate-muted">
+              Major OEM and industrial manufacturers spanning gas turbines, rotating equipment, automation controls, instrumentation, and flow control.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SUPPORTED_OEMS.map((oem) => (
+              <Link
+                key={oem.name}
+                href={`/brands/${oem.name.toLowerCase().replace(/[&.]/g, "").replace(/\s+/g, "-")}`}
+                className="card-box group flex flex-col p-6 text-center transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
+              >
+                <div className="flex h-16 w-24 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
+                  {oem.logo}
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-navy group-hover:text-steel">{oem.name}</h3>
+                <p className="mt-1.5 text-sm text-slate-muted">{oem.description}</p>
+                <p className="mt-3 text-xs font-semibold text-amber-600">{oem.partsCount} listed parts</p>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link href="/brands" className="btn-secondary !rounded-full inline-flex items-center gap-2">
+              View all brands <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering Services */}
+      <section className="container-page py-16 md:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Engineering Support</p>
+          <h2 className="mt-2">Services beyond the catalogue</h2>
+          <p className="mt-3 text-base text-slate-muted">
+            Dedicated technical sourcing, legacy hardware support, repair management, and scheduled maintenance coordination.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ENGINEERING_SERVICES.map((service) => (
+            <div
+              key={service.title}
+              className="group rounded-2xl border border-slate-line bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-amber shadow-sm transition-colors group-hover:bg-amber group-hover:text-navy-900">
+                <service.icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 text-lg font-semibold text-navy">{service.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-muted">{service.desc}</p>
+              <Link
+                href={service.href}
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600"
+              >
+                {service.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           ))}
         </div>
       </section>
@@ -444,6 +588,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+
       {/* Company Contact & Map Section */}
       <section className="bg-mist py-16 md:py-20">
         <div className="container-page">
@@ -513,115 +658,6 @@ export default async function HomePage() {
               />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Featured Products */}
-      <section className="container-page py-16">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Catalogue</p>
-            <h2 className="mt-1">Featured products</h2>
-          </div>
-          <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel hover:text-amber-600">
-            All products <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_PRODUCTS.map((product) => (
-            <Link
-              key={product.partNumber}
-              href={`/products/${product.partNumber.toLowerCase()}`}
-              className="card-box group flex flex-col p-6"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className="rounded-full bg-amber-100/80 px-3 py-1 text-xs font-semibold text-amber-600">
-                  {product.brand}
-                </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy">
-                  {product.condition}
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-semibold text-navy group-hover:text-steel">{product.name}</h3>
-              <p className="mt-2 text-sm text-slate-muted line-clamp-2">{product.category}</p>
-              <p className="mt-3 text-xs leading-relaxed text-slate-ink/70 line-clamp-3">{product.description}</p>
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs font-mono text-steel">{product.partNumber}</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600">
-                  View details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Supported OEMs & Brands */}
-      <section className="border-y border-slate-line bg-mist py-16 md:py-20">
-        <div className="container-page">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Supported OEMs</p>
-            <h2 className="mt-2">Trusted industrial brands</h2>
-            <p className="mt-3 text-base text-slate-muted">
-              Major OEM and industrial manufacturers spanning gas turbines, rotating equipment, automation controls, instrumentation, and flow control.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SUPPORTED_OEMS.map((oem) => (
-              <Link
-                key={oem.name}
-                href={`/brands/${oem.name.toLowerCase().replace(/[&.]/g, "").replace(/\s+/g, "-")}`}
-                className="card-box group flex flex-col p-6 text-center transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
-              >
-                <div className="flex h-16 w-24 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
-                  {oem.logo}
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-navy group-hover:text-steel">{oem.name}</h3>
-                <p className="mt-1.5 text-sm text-slate-muted">{oem.description}</p>
-                <p className="mt-3 text-xs font-semibold text-amber-600">{oem.partsCount} listed parts</p>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center">
-            <Link href="/brands" className="btn-secondary !rounded-full inline-flex items-center gap-2">
-              View all brands <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Engineering Services */}
-      <section className="container-page py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Engineering Support</p>
-          <h2 className="mt-2">Services beyond the catalogue</h2>
-          <p className="mt-3 text-base text-slate-muted">
-            Dedicated technical sourcing, legacy hardware support, repair management, and scheduled maintenance coordination.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ENGINEERING_SERVICES.map((service) => (
-            <div
-              key={service.title}
-              className="group rounded-2xl border border-slate-line bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-amber shadow-sm transition-colors group-hover:bg-amber group-hover:text-navy-900">
-                <service.icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-navy">{service.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-muted">{service.desc}</p>
-              <Link
-                href={service.href}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-steel group-hover:text-amber-600"
-              >
-                {service.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          ))}
         </div>
       </section>
 
