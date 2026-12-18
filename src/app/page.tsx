@@ -279,35 +279,35 @@ export default async function HomePage() {
 
           {/* Right: image */}
           <div className="relative">
-  {/* Offset frame */}
-  <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-3xl border border-amber/30" />
+            {/* Offset frame */}
+            <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-3xl border border-amber/30" />
 
-  <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/20 shadow-2xl md:aspect-[4/3]">
-    <Image
-      src="/images/turbine-parts.webp"
-      alt="Aircraft maintenance technician inspecting a turbine engine in a hangar"
-      fill
-      priority
-      sizes="(min-width: 768px) 45vw, 100vw"
-      className="object-cover object-center"
-    />
-    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/10 to-transparent" />
-    <p className="absolute bottom-5 right-5 text-xs font-semibold uppercase tracking-widest text-amber">
-      Engine &amp; turbine components
-    </p>
-  </div>
+            <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/20 shadow-2xl md:aspect-[4/3]">
+              <Image
+                src="/images/turbine-parts.webp"
+                alt="Aircraft maintenance technician inspecting a turbine engine in a hangar"
+                fill
+                priority
+                sizes="(min-width: 768px) 45vw, 100vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/10 to-transparent" />
+              <p className="absolute bottom-5 right-5 text-xs font-semibold uppercase tracking-widest text-amber">
+                Engine &amp; turbine components
+              </p>
+            </div>
 
-  {/* Floating card */}
-  <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:flex">
-    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber/15">
-      <FileCheck2 className="h-5 w-5 text-amber" />
-    </span>
-    <div>
-      <p className="text-sm font-semibold text-white">Documentation included</p>
-      <p className="text-xs text-white/65">Release certificates per part</p>
-    </div>
-  </div>
-</div>
+            {/* Floating card */}
+            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:flex">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber/15">
+                <FileCheck2 className="h-5 w-5 text-amber" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-white">Documentation included</p>
+                <p className="text-xs text-white/65">Release certificates per part</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -363,6 +363,8 @@ export default async function HomePage() {
             All products <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+
+        <hr className="mt-6 border-t-2 border-navy" />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURED_PRODUCTS.map((product) => (
