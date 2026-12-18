@@ -10,6 +10,7 @@
     "data:shard": "node scripts/shard-products.mjs"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.3",
     "@reduxjs/toolkit": "^2.5.0",
     "@tanstack/react-query": "^5.62.0",
     "lucide-react": "^1.91.0",
