@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Sora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/Navbar";
@@ -10,14 +11,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { categories } from "@/lib/products";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
-import Script from "next/script";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
-
 const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
@@ -26,7 +22,7 @@ export const metadata: Metadata = {
   description: "Request quotes for aircraft and engine spare parts. Submit a part number and quantity and our sales team responds with availability and terms.",
   verification: {
     google: "tWYAob5zFnfvyiON_H-tcuy7UUz0pAmo2wmew6jsqBA",
-    other: { "msvalidate.01": "49F1D9786DD0EE7E989DEA3F617D7A53" }
+    other: { "msvalidate.01": "49F1D9786DD0EE7E989DEA3F617D7A53" },
   },
 };
 
@@ -36,8 +32,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const navCategories = categories.map((c) => ({ slug: c.slug, name: c.name }));
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
-      <GoogleTagManager gtmId="GTM-5RJF58VW" />
       <body>
+        {/* Google Tag Manager */}
+        <Script id="gtm-script" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5RJF58VW');`}
+        </Script>
+
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5RJF58VW"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:p-3">
           Skip to content
         </a>
@@ -49,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ChatWidget categories={categories.map((c) => ({ slug: c.slug, name: c.name, short: c.short }))} />
         </Providers>
         <JsonLd data={[organizationLd(), websiteLd()]} />
+
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
