@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Aviation Spare Parts by Quotation`, template: `%s | ${SITE.name}` },
   description: "Request quotes for aircraft and engine spare parts. Submit a part number and quantity and our sales team responds with availability and terms.",
   verification: {
-    google: "tWYAob5zFnfvyiON_H-tcuy7UUz0pAmo2wmew6jsqBA",
+    google: "RomTd5_jopQKrny7fS7ZvZjgTXcPC6YxZlHnWYgZll8",
     other: { "msvalidate.01": "49F1D9786DD0EE7E989DEA3F617D7A53" },
   },
 };
