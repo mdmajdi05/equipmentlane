@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { SITE } from "@/lib/site";
+import SeoCsvDownload from "@/components/seo-details/SeoCsvDownload";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -461,14 +462,104 @@ export default async function SeoDetailsPage() {
   const totalWords = pages.reduce((sum, p) => sum + p.words, 0);
   const of = (n: number, total = pages.length) => `${n} of ${total}`;
   const list = (items: string[]) => items.join("\n") || "None";
+  const generatedAt = new Date().toISOString();
+  const csv = (rows: (string | number | boolean)[][]) =>
+    "\uFEFF" + rows.map((row) => row.map((value) => {
+      let cell = String(value ?? "").replace(/\r?\n/g, " | ");
+      if (/^[=+\-@\t]/.test(cell)) cell = `'${cell}`;
+      return `"${cell.replace(/"/g, '""')}"`;
+    }).join(",")).join("\r\n");
+  const csvFiles = [
+    {
+      name: "01-page-seo-audit.csv",
+      rows: [
+        ["Checked URL", "Normalized URL", "HTTP status", "Fetch successful", "Final URL", "Indexability", "Robots directives", "Canonical URL", "Canonical status", "Title", "Title characters", "Meta description", "Description characters", "Open Graph title", "Open Graph description", "Open Graph image", "Open Graph URL", "Open Graph type", "X card type", "X card title", "X card description", "X card image", "Hreflang annotations", "H1 headings", "H2 headings", "H3 headings", "H4 headings", "Word count", "Opening 100 words", "Text-to-HTML ratio percent", "Language", "Viewport", "Structured data types", "Invalid JSON-LD blocks", "Image count", "Images missing alt count", "Images missing alt URLs", "Images with empty alt count", "Images missing dimensions count", "Images missing dimensions URLs", "Internal link count", "Internal links", "Inbound links from checked pages", "External link count", "External links", "Nofollow sponsored or UGC links", "Generic anchor text links", "Empty or invalid href count", "Response time ms", "HTML size KB"],
+        ...pages.map((p) => [
+          p.url, p.normalizedUrl, p.status, p.ok, p.finalUrl,
+          p.ok && !/noindex/i.test(p.robots) ? "Indexable (no noindex detected)" : p.ok ? "Noindex directive detected" : "Not verified: fetch failed",
+          p.robots, p.canonical, !p.canonical ? "Missing" : normalizeUrl(p.canonical, p.url) === p.normalizedUrl ? "Self-canonical" : "Points to another URL",
+          p.title, p.title.length, p.description, p.description.length,
+          p.ogTitle, p.ogDescription, p.ogImage, p.ogUrl, p.ogType,
+          p.twitterCard, p.twitterTitle, p.twitterDescription, p.twitterImage,
+          p.hreflangs.join(" | "), p.h1.join(" | "), p.h2.join(" | "), p.h3.join(" | "), p.h4.join(" | "),
+          p.words, p.first100Words, p.textHtmlRatio, p.language, p.viewport, p.schemaTypes.join(" | "), p.invalidJsonLdCount,
+          p.images, p.missingAlt.length, p.missingAlt.join(" | "), p.emptyAltCount, p.missingDimensions.length,
+          p.missingDimensions.join(" | "), p.internalLinks.length, p.internalLinks.join(" | "), inbound.get(p.normalizedUrl) ?? 0,
+          p.externalLinks.length, p.externalLinks.join(" | "), p.nofollowLinks.join(" | "), p.genericAnchorLinks.join(" | "),
+          p.emptyHrefCount, p.responseMs, p.htmlKB,
+        ]),
+      ],
+    },
+    {
+      name: "02-keyword-map.csv",
+      rows: [
+        ["Keyword", "Search intent", "Priority", "Target page URL", "Present in title", "Present in meta description", "Present in H1", "Present in opening 100 words", "Present in target URL slug", "Exact-match uses and estimated density", "SEO note"],
+        ...keywords.map((k) => [k.term, k.intent, k.priority, abs(k.targetPath), k.inTitle, k.inDescription, k.inH1, k.inOpening, k.inSlug, k.uses, "Exact phrase matches include visible navigation and footer text; density is descriptive only, not a target."]),
+      ],
+    },
+    {
+      name: "03-prioritized-issues.csv",
+      rows: [
+        ["Priority", "SEO category", "Affected page URL", "Finding", "Recommended action", "Suggested owner"],
+        ...(issues.length ? issues.map((i) => [i.level, i.category, i.url, i.problem, i.fix, i.owner]) : [["None", "Audit result", "", "No automated issues detected", "Continue routine monitoring and validate in Search Console and PageSpeed Insights", "SEO / Developer"]]),
+      ],
+    },
+    {
+      name: "04-crawlability-and-sitemap.csv",
+      rows: [
+        ["Record type", "URL or crawler", "Sitemap inclusion", "Audit HTTP status", "Finding or details"],
+        ["robots.txt", abs("/robots.txt"), "Not applicable", robots.status, robots.ok ? "Fetched successfully; see details below for file contents" : "Could not fetch robots.txt"],
+        ["robots.txt content", abs("/robots.txt"), "Not applicable", robots.status, robots.ok ? robots.body : "Not found"],
+        ["XML sitemap", abs("/sitemap.xml"), "Sitemap entry point", sitemap.status, sitemap.ok ? `${isIndex ? "Sitemap index" : "URL sitemap"}; ${listed.length} URL entries discovered` : "Could not fetch sitemap.xml"],
+        ...parseAiBots(robots.ok ? robots.body : "").map((b) => ["AI crawler access", b.bot, "Not applicable", robots.status, b.status]),
+        ["Optional llms.txt", abs("/llms.txt"), "Not applicable", llmsTxt.status, llmsTxt.ok ? "Found" : "Not found"],
+        ...[...new Set([...listed, ...targets])].map((url) => {
+          const normalized = normalizeUrl(url, SITE.url);
+          const targetKeywords = KEYWORDS.filter((k) => normalizeUrl(k.targetPath, SITE.url) === normalized).map((k) => k.term);
+          const page = pages.find((p) => p.normalizedUrl === normalized);
+          return ["Sitemap URL", normalized, listedSet.has(normalized) ? "Included" : "Missing from sitemap", page ? page.status : "Not checked", targetKeywords.length ? `Keyword target: ${targetKeywords.join(" | ")}` : listedSet.has(normalized) ? "Sitemap URL" : "Not listed"];
+        }),
+      ],
+    },
+    {
+      name: "05-seo-standards-and-kpis.csv",
+      rows: [
+        ["Record type", "Area or KPI", "Recommended standard or measurement", "Source", "Cadence", "Suggested owner"],
+        ...SECTIONS.flatMap((section) => section.rows.map((row) => ["SEO standard", row[0], row.slice(1).join(" — "), section.title, "Review during SEO audit", "SEO / Developer"])),
+        ...[
+          ["SEO KPI", "Non-branded clicks, impressions, CTR and average position", "Compare with the previous period", "Google Search Console", "Weekly", "SEO"],
+          ["SEO KPI", "Indexed and excluded URLs", "Review indexing coverage and exclusion reasons", "Google Search Console", "Weekly", "SEO / Developer"],
+          ["SEO KPI", "Organic landing-page sessions", "Compare with the previous period", "GA4", "Monthly", "SEO"],
+          ["SEO KPI", "Organic quote requests", "Attribute qualified quote submissions to organic landing pages", "GA4 or CRM", "Monthly", "SEO / Marketing"],
+          ["SEO KPI", "Referring domains", "Track trend and relevance; validate link quality", "Search Console or backlink tool", "Quarterly", "SEO"],
+        ],
+        ...[
+          ["Audit summary", "Audit generated at", generatedAt, "This report", "Per audit run", "SEO"],
+          ["Audit summary", "Pages checked", pages.length, "Automated server-rendered HTML audit", "Per audit run", "SEO / Developer"],
+          ["Audit summary", "Pages loading successfully", pages.filter((p) => p.ok).length, "Automated server-rendered HTML audit", "Per audit run", "Developer"],
+          ["Audit summary", "Pages with detected noindex", pages.filter((p) => /noindex/i.test(p.robots)).length, "Page robots metadata and X-Robots-Tag", "Per audit run", "SEO / Developer"],
+          ["Audit summary", "Pages with JSON-LD", pages.filter((p) => p.schemaTypes.length).length, "Structured data detected in HTML", "Per audit run", "SEO / Developer"],
+          ["Audit summary", "Average server response time ms", avgMs, "Automated fetch timing; not a Core Web Vitals measurement", "Per audit run", "Developer"],
+          ["Audit summary", "Total words on checked pages", totalWords, "Visible text extracted from server-rendered HTML", "Per audit run", "SEO"],
+        ],
+      ],
+    },
+    {
+      name: "06-seo-glossary.csv",
+      rows: [["SEO term", "Meaning"], ...GUIDE],
+    },
+  ].map(({ name, rows }) => ({ name, content: csv(rows) }));
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-700">
       <header className="bg-gradient-to-r from-slate-900 to-blue-900 text-white">
         <div className="mx-auto max-w-6xl px-4 py-10">
-          <h1 className="text-3xl font-bold !text-white">{SITE.name} — Internal SEO audit</h1>
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <h1 className="text-3xl font-bold !text-white">{SITE.name} — Internal SEO audit</h1>
+            <SeoCsvDownload files={csvFiles} generatedAt={generatedAt} />
+          </div>
           <p className="mt-2 break-words text-blue-100">
-            Checked {pages.length} pages on <a className="underline" href={SITE.url}>{SITE.url}</a> at {new Date().toISOString()}. Reload to run the checks again.
+            Checked {pages.length} pages on <a className="underline" href={SITE.url}>{SITE.url}</a> at {generatedAt}. Reload to run the checks again.
           </p>
         </div>
       </header>
