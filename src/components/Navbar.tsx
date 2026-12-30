@@ -175,14 +175,13 @@ export function Navbar({ categories }: { categories: Cat[] }) {
       </div>
 
       <nav aria-label="Primary" className="container-page flex h-20 items-center justify-between gap-4">
-        <Link href="/" onClick={close} className="flex shrink-0 items-center">
+        <Link href="/" className="inline-flex shrink-0 items-center">
           <Image
             src="/logo.svg"
             alt="EquipmentLane logo"
             width={1315}
             height={355}
-            priority
-            className="h-11 w-auto object-contain sm:h-12 md:h-14"
+            className="h-11 w-auto bg-white/95 object-contain sm:h-12 md:h-14"
           />
         </Link>
 
@@ -198,9 +197,8 @@ export function Navbar({ categories }: { categories: Cat[] }) {
               aria-expanded={mega}
               aria-controls="mega-products"
               onClick={() => setMega((v) => !v)}
-              className={`inline-flex items-center gap-1.5 border-b-2 py-2 transition-colors ${
-                mega ? "border-amber text-amber-600" : "border-transparent text-navy hover:text-steel"
-              }`}
+              className={`inline-flex items-center gap-1.5 border-b-2 py-2 transition-colors ${mega ? "border-amber text-amber-600" : "border-transparent text-navy hover:text-steel"
+                }`}
             >
               Parts &amp; Products
               <ChevronDown className={`h-4 w-4 transition-transform ${mega ? "rotate-180" : ""}`} />
@@ -219,11 +217,10 @@ export function Navbar({ categories }: { categories: Cat[] }) {
                             type="button"
                             onMouseEnter={() => setActiveTabId(tab.id)}
                             onClick={() => setActiveTabId(tab.id)}
-                            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-all ${
-                              isActive
+                            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-all ${isActive
                                 ? "bg-white font-semibold text-amber-600 shadow-sm ring-1 ring-slate-line/70"
                                 : "text-navy hover:bg-white/70"
-                            }`}
+                              }`}
                           >
                             <span>{tab.label}</span>
                             <ChevronRight className={`h-4 w-4 ${isActive ? "text-amber-600" : "text-slate-muted"}`} />

@@ -9,17 +9,14 @@ export function Footer({ categories }: { categories: { slug: string; name: strin
     <footer className="mt-24 bg-navy-900 text-white/80">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Link href="/" className="inline-flex items-center gap-2.5">
+          <Link href="/" className="inline-flex items-center">
             <Image
-              src="/icon.svg"
+              src="/logo.svg"
               alt="EquipmentLane logo"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-lg bg-white/95 object-contain p-0.5"
+              width={230}
+              height={100}
+              className="h-16 w-auto max-w-full rounded-lg bg-white/95 object-contain p-2"
             />
-            <span className="font-display text-xl font-bold text-white">
-              Equipment<span className="text-amber">Lane</span>
-            </span>
           </Link>
           <p className="mt-3 text-sm leading-6">
             Quotation-based sourcing of aircraft and turbine spare parts. Submit a part number; we confirm availability and terms.

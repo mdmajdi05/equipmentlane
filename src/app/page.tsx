@@ -297,16 +297,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            {/* Floating card */}
-            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-xl backdrop-blur sm:flex">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber/15">
-                <FileCheck2 className="h-5 w-5 text-amber" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">Documentation included</p>
-                <p className="text-xs text-white/65">Release certificates per part</p>
-              </div>
-            </div>
+            
           </div>
         </div>
       </section>
