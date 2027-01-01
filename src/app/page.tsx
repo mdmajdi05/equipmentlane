@@ -27,10 +27,10 @@ import {
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { QuoteButton } from "@/components/QuoteButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { buildMetadata, type FAQ, faqLd } from "@/lib/seo";
+import { buildMetadata, type FAQ, faqLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { categories, getProductCount } from "@/lib/products";
-import { SITE, formattedAddress } from "@/lib/site";
+import { categories, getBrand } from "@/lib/products";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Aircraft & Turbine Spare Parts Supplier | Request a Quote",
@@ -116,6 +116,7 @@ const REQUEST_CHECKLIST = [
 const FEATURED_PRODUCTS = [
   {
     partNumber: "L250-2369F",
+    slug: "ge-aviation-l250-2369f",
     name: "Turbine Blade - 1st Stage",
     brand: "GE",
     category: "Turbine Parts",
@@ -124,6 +125,7 @@ const FEATURED_PRODUCTS = [
   },
   {
     partNumber: "B9904-041",
+    slug: "woodward-b9904-041",
     name: "EG10P Actuator",
     brand: "Woodward",
     category: "Valves & Actuators",
@@ -132,6 +134,7 @@ const FEATURED_PRODUCTS = [
   },
   {
     partNumber: "3BSE031151R1",
+    slug: "abb-3bse031151r1",
     name: "Control Module PM864A",
     brand: "ABB",
     category: "Automation & Controls",
@@ -140,6 +143,7 @@ const FEATURED_PRODUCTS = [
   },
   {
     partNumber: "3500/42M",
+    slug: "bently-nevada-3500-42m",
     name: "Proximity Monitor Module",
     brand: "Bently Nevada",
     category: "Instrumentation",
@@ -149,14 +153,14 @@ const FEATURED_PRODUCTS = [
 ];
 
 const SUPPORTED_OEMS = [
-  { name: "GE", logo: "GE", partsCount: "38,006", description: "Gas Turbines & Plant Hardware" },
-  { name: "Siemens", logo: "Siemens", partsCount: "12,450", description: "Power Generation & Compressors" },
-  { name: "Pratt & Whitney", logo: "P&W", partsCount: "3,227", description: "Aeroderivative & Aviation" },
-  { name: "Woodward", logo: "Woodward", partsCount: "883", description: "Actuators & Controls" },
-  { name: "ABB", logo: "ABB", partsCount: "1,901", description: "Controllers, Valves & Motors" },
-  { name: "Honeywell", logo: "Honeywell", partsCount: "1,984", description: "I/O Modules & Plant Controls" },
-  { name: "Bently Nevada", logo: "Bently", partsCount: "429", description: "3500 Rack & Vibration Monitors" },
-  { name: "Flender", logo: "Flender", partsCount: "4,563", description: "Gearboxes, Bearings & Couplings" },
+  { name: "GE", slug: "ge", logo: "GE", description: "Gas Turbines & Plant Hardware" },
+  { name: "Siemens", slug: "siemens", logo: "Siemens", description: "Power Generation & Compressors" },
+  { name: "Pratt & Whitney", slug: "pratt-whitney", logo: "P&W", description: "Aeroderivative & Aviation" },
+  { name: "Woodward", slug: "woodward", logo: "Woodward", description: "Actuators & Controls" },
+  { name: "ABB", slug: "abb", logo: "ABB", description: "Controllers, Valves & Motors" },
+  { name: "Honeywell", slug: "honeywell", logo: "Honeywell", description: "I/O Modules & Plant Controls" },
+  { name: "Bently Nevada", slug: "bently-nevada", logo: "Bently", description: "3500 Rack & Vibration Monitors" },
+  { name: "Flender", slug: "flender", logo: "Flender", description: "Gearboxes, Bearings & Couplings" },
 ];
 
 const ENGINEERING_SERVICES = [
@@ -218,9 +222,14 @@ const TESTIMONIALS = [
 ];
 
 export default async function HomePage() {
-  const totalProducts = await getProductCount();
   const addressText = formattedAddress();
   const mapQuery = encodeURIComponent(addressText);
+  const phoneText = formattedPhone();
+  const supportedOems = SUPPORTED_OEMS.map((oem) => {
+    const brand = getBrand(oem.slug);
+    const count = brand?.resolvedCount ?? brand?.count ?? 0;
+    return { ...oem, partsCount: count.toLocaleString("en-US") };
+  });
 
   return (
     <>
@@ -296,8 +305,6 @@ export default async function HomePage() {
                 Engine &amp; turbine components
               </p>
             </div>
-
-            
           </div>
         </div>
       </section>
@@ -315,9 +322,9 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c, i) => (
+          {categories.map((c) => (
             <Link
-              key={10 + i}
+              key={c.slug}
               href={`/categories/${c.slug}`}
               className="card-box group flex flex-col justify-between p-6"
             >
@@ -350,7 +357,7 @@ export default async function HomePage() {
             <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Catalogue</p>
             <h2 className="mt-1">Featured products</h2>
           </div>
-          <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel hover:text-amber-600">
+          <Link href="/categories" className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel hover:text-amber-600">
             All products <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -361,7 +368,7 @@ export default async function HomePage() {
           {FEATURED_PRODUCTS.map((product) => (
             <Link
               key={product.partNumber}
-              href={`/products/${product.partNumber.toLowerCase()}`}
+              href={`/categories/${product.slug}`}
               className="card-box group flex flex-col p-6"
             >
               <div className="flex items-start justify-between gap-3">
@@ -398,10 +405,10 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SUPPORTED_OEMS.map((oem) => (
+            {supportedOems.map((oem) => (
               <Link
-                key={oem.name}
-                href={`/brands/${oem.name.toLowerCase().replace(/[&.]/g, "").replace(/\s+/g, "-")}`}
+                key={oem.slug}
+                href={`/brands/${oem.slug}`}
                 className="card-box group flex flex-col p-6 text-center transition-all hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md"
               >
                 <div className="flex h-16 w-24 mx-auto items-center justify-center rounded-xl bg-white border border-slate-line text-navy font-bold text-lg group-hover:bg-navy group-hover:text-white group-hover:border-navy transition-colors">
@@ -614,7 +621,7 @@ export default async function HomePage() {
                     </span>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-muted">Phone</p>
-                      <p className="mt-0.5 text-sm font-semibold text-navy">{SITE.contact.phone}</p>
+                      <p className="mt-0.5 text-sm font-semibold text-navy">{phoneText}</p>
                     </div>
                   </a>
 
@@ -708,7 +715,17 @@ export default async function HomePage() {
         <h2>Frequently asked questions</h2>
         <div className="mt-6 max-w-3xl"><FaqAccordion faqs={faqs} /></div>
       </section>
-      <JsonLd data={faqLd(faqs)} />
+      <JsonLd
+        data={[
+          webPageLd({
+            name: "Aircraft & Turbine Spare Parts Supplier",
+            description: "Request quotes for aircraft and turbine engine spare parts by part number. EquipmentLane confirms availability, condition and documentation in every quotation.",
+            path: "/",
+            type: "WebPage",
+          }),
+          faqLd(faqs),
+        ]}
+      />
     </>
   );
 }

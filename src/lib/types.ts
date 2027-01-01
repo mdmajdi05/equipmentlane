@@ -29,6 +29,10 @@ export type Category = {
   icon?: string;
   categorySlugs?: string[];
   intro?: string;
+  longDescription?: string[];
+  applications?: string[];
+  rfqChecklist?: string[];
+  faqs?: [string, string][];
 };
 
 export type FacetItem = {

@@ -1,12 +1,12 @@
+import Link from "next/link";
 import { CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
-import { QuoteButton } from "@/components/QuoteButton";
 import { PAGES } from "@/content/pages";
-import { breadcrumbLd, buildMetadata, faqLd } from "@/lib/seo";
-import { SITE, absoluteUrl, formattedAddress } from "@/lib/site";
+import { breadcrumbLd, buildMetadata, faqLd, webPageLd } from "@/lib/seo";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 const page = PAGES.contact;
 export const metadata = buildMetadata({
@@ -74,7 +74,7 @@ export default function ContactUsPage() {
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-muted">Phone</p>
-                    <p className="mt-0.5 text-sm font-semibold text-navy">{SITE.contact.phone}</p>
+                    <p className="mt-0.5 text-sm font-semibold text-navy">{formattedPhone()}</p>
                   </div>
                 </a>
 
@@ -89,9 +89,9 @@ export default function ContactUsPage() {
                 </div>
               </div>
 
-              <QuoteButton className="btn-primary mt-6 w-full !rounded-full">
-                Email options (Gmail / Outlook)
-              </QuoteButton>
+              <Link href="/request-a-quote" className="btn-primary mt-6 w-full !rounded-full">
+                Request a Quote
+              </Link>
             </div>
 
             <div className="rounded-3xl border border-slate-line bg-mist p-6">
@@ -165,13 +165,12 @@ export default function ContactUsPage() {
 
       <JsonLd
         data={[
-          {
-            "@context": "https://schema.org",
-            "@type": page.schemaType ?? "ContactPage",
+          webPageLd({
             name: page.h1,
-            url: absoluteUrl(page.path),
             description: page.metaDescription,
-          },
+            path: page.path,
+            type: page.schemaType ?? "ContactPage",
+          }),
           breadcrumbLd(crumbs),
           faqLd(page.faqs),
         ]}

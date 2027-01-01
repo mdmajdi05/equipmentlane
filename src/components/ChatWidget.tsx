@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { Bot, Mail, MapPin, Phone, PhoneCall, Send, X } from "lucide-react";
 import { openQuoteMenu } from "@/store";
 import { SALES_EMAIL } from "@/lib/mail";
-import { SITE, formattedAddress } from "@/lib/site";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 type Cat = { slug: string; name: string; short: string };
 type Action = { label: string; href?: string; quote?: { product?: string; mpn?: string } };
@@ -36,7 +36,7 @@ function reply(input: string, cats: Cat[]): Omit<Msg, "id"> {
     return { from: "bot", text: "Documentation is confirmed per part in the quotation. State the release paperwork you need in your request.", actions: [{ label: "Quality and Compliance", href: "/quality-compliance" }] };
 
   if (has("contact", "email", "phone", "call", "talk", "human", "sales", "aog", "urgent"))
-    return { from: "bot", text: `For urgent or AOG needs, email ${SALES_EMAIL} or call ${SITE.contact.phone} and mark the subject AOG. You can also use the contact form.`, actions: [{ label: "Email sales", quote: {} }, { label: "Contact page", href: "/contact-us" }] };
+    return { from: "bot", text: `For urgent or AOG needs, email ${SALES_EMAIL} or call ${formattedPhone()} and mark the subject AOG. You can also use the contact form.`, actions: [{ label: "Email sales", quote: {} }, { label: "Contact page", href: "/contact-us" }] };
 
   if (has("upload", "attach", "file", "drawing"))
     return { from: "bot", text: `The forms do not take file uploads. Email drawings or part lists to ${SALES_EMAIL}.`, actions: [{ label: "Email sales", quote: {} }] };
@@ -67,6 +67,17 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
   ]);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, open]);
+  useEffect(() => {
+    if (!open && !contactOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setContactOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, contactOpen]);
 
   function send(v: string) {
     if (!v.trim()) return;
@@ -82,6 +93,7 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 print:hidden">
       {contactOpen && (
         <section
+          id="chat-contact-panel"
           aria-label="Quick contact details"
           className="w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl"
         >
@@ -124,7 +136,7 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-muted">Phone</p>
-                <p className="font-semibold text-navy">{SITE.contact.phone}</p>
+                <p className="font-semibold text-navy">{formattedPhone()}</p>
               </div>
             </a>
 
@@ -160,7 +172,7 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
       )}
 
       {open && (
-        <section aria-label="Chat assistant" className="flex h-[min(420px,calc(100vh-6rem))] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl">
+        <section id="chat-panel" aria-label="Chat assistant" className="flex h-[min(420px,calc(100vh-6rem))] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-slate-line bg-white shadow-2xl">
           <header className="flex items-center justify-between bg-navy px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber text-navy-900">
@@ -227,6 +239,7 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
             setContactOpen(false);
           }}
           aria-expanded={open}
+          aria-controls="chat-panel"
           aria-label={open ? "Close chat" : "Open chat assistant"}
           className="flex h-12 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] hover:bg-navy-700"
         >
@@ -241,6 +254,7 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
             setOpen(false);
           }}
           aria-expanded={contactOpen}
+          aria-controls="chat-contact-panel"
           aria-label={contactOpen ? "Close contact popup" : "Open contact popup"}
           className="flex h-12 items-center gap-2 rounded-full border border-slate-line bg-white px-4 text-sm font-semibold text-navy shadow-lg transition-transform hover:scale-[1.02] hover:border-amber hover:bg-mist"
         >

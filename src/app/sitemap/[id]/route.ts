@@ -1,5 +1,5 @@
 import { SITEMAP_CHUNK_SIZE, absoluteUrl } from "@/lib/site";
-import { categories, getSitemapChunkCount, getSlugChunk } from "@/lib/products";
+import { brands, categories, getSitemapChunkCount, getSlugChunk } from "@/lib/products";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { posts } from "@/lib/blog";
 
@@ -45,6 +45,7 @@ export async function GET(
     urls = [
       ...STATIC_ROUTES.map((r) => urlEntry(absoluteUrl(r.path), defaultLastmod, r.priority)),
       ...categories.map((c) => urlEntry(absoluteUrl(`/categories/${c.slug}`), defaultLastmod, 0.8)),
+      ...brands.map((b) => urlEntry(absoluteUrl(`/brands/${b.slug}`), defaultLastmod, 0.6)),
       ...posts.map((p) => urlEntry(absoluteUrl(`/blogs/${p.slug}`), new Date(p.updatedAt).toISOString(), 0.6)),
     ];
   } else {

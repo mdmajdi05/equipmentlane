@@ -21,7 +21,7 @@ import { QuoteButton } from "@/components/QuoteButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import type { FAQ } from "@/lib/seo";
 import { categories } from "@/lib/products";
-import { SITE, formattedAddress } from "@/lib/site";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export const metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
@@ -351,7 +351,7 @@ export default function NotFound() {
                     </span>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-muted">Phone</p>
-                      <p className="mt-0.5 text-sm font-semibold text-navy">{SITE.contact.phone}</p>
+                      <p className="mt-0.5 text-sm font-semibold text-navy">{formattedPhone()}</p>
                     </div>
                   </a>
 

@@ -448,8 +448,8 @@
       "industryIds": [
         "ind-07"
       ],
-      "description": "Structural fittings, access panels, hinges and latches for fixed-wing and rotary-wing aircraft.",
-      "icon": "wrench",
+      "description": "Airframe fittings, access panels, hinges, latches and general aircraft spare parts. Availability and condition are confirmed by quote.",
+      "icon": "plane",
       "longDescription": [
         "Aircraft spare parts in this group are airframe-level items: fittings, brackets, access panels, doors, hinges and latches. They are less glamorous than engine hardware, but an unserviceable latch or panel can ground an aircraft just as effectively.",
         "Airframe parts are specified by aircraft type, station or zone and drawing revision. Include the aircraft model, the structural repair manual or illustrated parts catalogue reference, and any finish or material requirement when you send a request."
@@ -888,22 +888,6 @@
         "safran"
       ],
       "partCount": 10146
-    },
-    {
-      "id": "prod-10",
-      "name": "Aircraft Spare Parts",
-      "slug": "aircraft-spare-parts",
-      "type": "product",
-      "industryIds": [],
-      "description": "Aircraft spare part numbers. Availability is confirmed by quote.",
-      "icon": "plane",
-      "longDescription": [],
-      "applications": [],
-      "rfqChecklist": [],
-      "faqs": [],
-      "types": [],
-      "brandSlugs": [],
-      "partCount": 63537
     }
   ],
   "partCategories": [

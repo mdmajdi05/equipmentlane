@@ -9,25 +9,61 @@ type PageMeta = {
   path: string;
   keywords?: string[];
   noindex?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  image?: string;
 };
 
-export function buildMetadata({ title, description, path, keywords, noindex }: PageMeta): Metadata {
+/** Trim a title to <= 60 chars without cutting a word in half. */
+export function clampTitle(title: string, max = 60) {
+  if (title.length <= max) return title;
+  const cut = title.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s|,:;-]+$/, "")}…`;
+}
+
+/** Trim a description to <= 158 chars at a sentence or word boundary. */
+export function clampDescription(text: string, max = 158) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:-]+$/, "")}…`;
+}
+
+export function buildMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  noindex,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  image = "/og-default.png",
+}: PageMeta): Metadata {
   const url = absoluteUrl(path);
+  const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
+  const desc = description;
   return {
     title: { absolute: title },
-    description,
+    description: desc,
     ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: url },
-    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
+    robots: noindex
+      ? { index: false, follow: true }
+      : { index: true, follow: true, googleBot: { index: true, follow: true } },
     openGraph: {
-      type: "website",
+      type: ogType,
       siteName: SITE.name,
       title,
-      description,
+      description: desc,
       url,
-      images: [{ url: absoluteUrl("/og-default.png"), width: 1200, height: 630, alt: `${SITE.name} aviation spare parts` }],
+      ...(ogType === "article" && publishedTime ? { publishedTime } : {}),
+      ...(ogType === "article" && modifiedTime ? { modifiedTime } : {}),
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: `${SITE.name} — ${title}` }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [absoluteUrl("/og-default.png")] },
+    twitter: { card: "summary_large_image", title, description: desc, images: [imageUrl] },
   };
 }
 
@@ -35,9 +71,22 @@ export const organizationLd = () => ({
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
+  legalName: SITE.name,
   url: SITE.url,
+  logo: absoluteUrl("/logo.png"),
   email: SITE.contact.email,
-  ...(SITE.contact.phone ? { telephone: SITE.contact.phone } : {}),
+  ...(SITE.contact.phone
+    ? {
+      telephone: SITE.contact.phone,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.contact.email,
+        telephone: SITE.contact.phone,
+        availableLanguage: ["English"],
+      },
+    }
+    : {}),
   ...(SITE.contact.address
     ? {
       address: {
@@ -57,6 +106,7 @@ export const websiteLd = () => ({
   "@type": "WebSite",
   name: SITE.name,
   url: SITE.url,
+  publisher: { "@type": "Organization", name: SITE.name, logo: absoluteUrl("/logo.png") },
 });
 
 export const breadcrumbLd = (crumbs: { name: string; path: string }[]) => ({
@@ -81,14 +131,42 @@ export const faqLd = (faqs: FAQ[]) => ({
 });
 
 /** No price, rating, review or availability fields: none are verified. */
-export const productLd = (p: { name: string; mpn: string; description: string; path: string; manufacturer: string | null }) => ({
+export const productLd = (p: {
+  name: string;
+  mpn: string;
+  description: string;
+  path: string;
+  manufacturer: string | null;
+  category?: string;
+  specifications?: { label: string; value: string }[];
+}) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: p.name,
+  sku: p.mpn,
   mpn: p.mpn,
   description: p.description,
   url: absoluteUrl(p.path),
-  ...(p.manufacturer ? { brand: { "@type": "Brand", name: p.manufacturer } } : {}),
+  ...(p.category ? { category: p.category } : {}),
+  ...(p.manufacturer ? { brand: { "@type": "Brand", name: p.manufacturer }, manufacturer: { "@type": "Organization", name: p.manufacturer } } : {}),
+  ...(p.specifications?.length
+    ? {
+      additionalProperty: p.specifications.slice(0, 12).map((s) => ({
+        "@type": "PropertyValue",
+        name: s.label,
+        value: s.value,
+      })),
+    }
+    : {}),
+});
+
+export const webPageLd = (p: { name: string; description: string; path: string; type?: string }) => ({
+  "@context": "https://schema.org",
+  "@type": p.type ?? "WebPage",
+  name: p.name,
+  description: p.description,
+  url: absoluteUrl(p.path),
+  isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
 });
 
 export const collectionLd = (name: string, path: string, items: { name: string; path: string }[]) => ({

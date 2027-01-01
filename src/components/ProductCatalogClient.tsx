@@ -86,7 +86,7 @@ export function ProductCatalogClient({
   return (
     <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
       {/* Left Filter Sidebar */}
-      <aside className="h-fit rounded-2xl border border-slate-line bg-white p-5 shadow-sm lg:sticky lg:top-24">
+      <aside className="h-fit rounded-2xl border border-slate-line bg-white p-5 shadow-sm lg:sticky lg:top-28">
         <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-line/70">
           <div className="flex items-center gap-2 font-display text-sm font-semibold text-navy">
             <Filter className="h-4 w-4 text-amber-600" />
@@ -116,7 +116,7 @@ export function ProductCatalogClient({
             Search within {categoryName}
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-muted" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-muted" aria-hidden="true" />
             <input
               id="catalog-search"
               type="search"
@@ -126,6 +126,11 @@ export function ProductCatalogClient({
               className="field pl-9 pr-3 text-xs"
             />
           </div>
+          <div className="mt-2 flex justify-end">
+            <button type="submit" className="text-xs font-semibold text-steel hover:text-amber-600">
+              Search parts
+            </button>
+          </div>
         </form>
 
         {/* Brands Filter */}
@@ -133,11 +138,12 @@ export function ProductCatalogClient({
           <div className="mt-5 border-t border-slate-line/70 pt-4">
             <button
               type="button"
+              aria-expanded={brandsOpen}
               onClick={() => setBrandsOpen((v) => !v)}
               className="flex w-full items-center justify-between text-sm font-semibold text-navy"
             >
               <span>Brands</span>
-              {brandsOpen ? <ChevronUp className="h-4 w-4 text-slate-muted" /> : <ChevronDown className="h-4 w-4 text-slate-muted" />}
+              {brandsOpen ? <ChevronUp className="h-4 w-4 text-slate-muted" aria-hidden="true" /> : <ChevronDown className="h-4 w-4 text-slate-muted" aria-hidden="true" />}
             </button>
             {brandsOpen && (
               <ul className="mt-3 max-h-56 space-y-2 overflow-y-auto pr-1 text-xs">
@@ -157,7 +163,7 @@ export function ProductCatalogClient({
                             {b.name}
                           </span>
                         </span>
-                        <span className="shrink-0 text-slate-muted">({b.count})</span>
+                        <span className="shrink-0 text-slate-muted">({b.count.toLocaleString("en-US")})</span>
                       </label>
                     </li>
                   );
@@ -172,11 +178,12 @@ export function ProductCatalogClient({
           <div className="mt-5 border-t border-slate-line/70 pt-4">
             <button
               type="button"
+              aria-expanded={typesOpen}
               onClick={() => setTypesOpen((v) => !v)}
               className="flex w-full items-center justify-between text-sm font-semibold text-navy"
             >
               <span>Part Types</span>
-              {typesOpen ? <ChevronUp className="h-4 w-4 text-slate-muted" /> : <ChevronDown className="h-4 w-4 text-slate-muted" />}
+              {typesOpen ? <ChevronUp className="h-4 w-4 text-slate-muted" aria-hidden="true" /> : <ChevronDown className="h-4 w-4 text-slate-muted" aria-hidden="true" />}
             </button>
             {typesOpen && (
               <ul className="mt-3 max-h-56 space-y-2 overflow-y-auto pr-1 text-xs">
@@ -196,7 +203,7 @@ export function ProductCatalogClient({
                             {t.name}
                           </span>
                         </span>
-                        <span className="shrink-0 text-slate-muted">({t.count})</span>
+                        <span className="shrink-0 text-slate-muted">({t.count.toLocaleString("en-US")})</span>
                       </label>
                     </li>
                   );
@@ -208,7 +215,7 @@ export function ProductCatalogClient({
       </aside>
 
       {/* Main Product Boxes Grid */}
-      <div className={isPending ? "opacity-60 transition-opacity" : ""}>
+      <div aria-busy={isPending} className={isPending ? "opacity-60 transition-opacity" : ""}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl md:text-2xl">
             Listed part numbers <span className="text-base font-normal text-slate-muted">({total.toLocaleString()})</span>
@@ -314,7 +321,7 @@ export function ProductCatalogClient({
                     </span>
                   )}
 
-                  <p className="mt-2 text-xs text-slate-muted">{p.type}</p>
+                  {p.type && <p className="mt-2 text-xs text-slate-muted">{p.type}</p>}
 
                   <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-amber-600">
                     <Clock className="h-3.5 w-3.5" />

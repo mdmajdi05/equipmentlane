@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { QuoteButton } from "@/components/QuoteButton";
-import { SITE, formattedAddress } from "@/lib/site";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export function Footer({ categories }: { categories: { slug: string; name: string }[] }) {
   return (
@@ -29,7 +29,7 @@ export function Footer({ categories }: { categories: { slug: string; name: strin
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
               <a href={`tel:${SITE.contact.phone.replace(/[^+\d]/g, "")}`} className="text-white hover:text-amber">
-                {SITE.contact.phone}
+                {formattedPhone()}
               </a>
             </li>
             <li className="flex items-center gap-2.5">

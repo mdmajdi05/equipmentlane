@@ -1,15 +1,24 @@
+import { CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { INQUIRY_TYPES } from "@/lib/rfq-schema";
-import { breadcrumbLd, buildMetadata, faqLd, type FAQ } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata, clampDescription, faqLd, webPageLd, type FAQ } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Request a Quote for Aircraft Parts | EquipmentLane",
-  description: "Submit a request for quote for aircraft or engine spare parts. Provide the part number, quantity and condition; our sales team replies by email with terms.",
+  title: "Request a Quote | Aircraft Spare Parts | EquipmentLane",
+  description: clampDescription(
+    "Request a quote for aircraft or turbine engine spare parts. Provide the part number, quantity, condition and documentation; our sales team replies by email.",
+  ),
   path: "/request-a-quote",
-  keywords: ["aircraft parts quote", "aviation spare parts RFQ", "aircraft engine parts quotation", "request aircraft parts availability"],
+  keywords: [
+    "aircraft parts quote",
+    "aviation spare parts RFQ",
+    "aircraft engine parts quotation",
+    "turbine parts quote",
+    "request aircraft parts availability",
+  ],
 });
 
 const faqs: FAQ[] = [
@@ -31,6 +40,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
           <Breadcrumbs crumbs={crumbs} />
           <h1 className="mt-4">Request a quote</h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-muted">Tell us the part number and quantity. We reply with availability, condition and terms by email.</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-ink/85">
+            <li className="inline-flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              No account or online payment required
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              Written quotation per part
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              AOG and urgent requests accepted
+            </li>
+          </ul>
         </div>
       </section>
       <div className="container-page grid gap-12 py-12 lg:grid-cols-[1fr_340px]">
@@ -42,7 +65,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
           <div className="mt-3"><FaqAccordion faqs={faqs} /></div>
         </aside>
       </div>
-      <JsonLd data={[breadcrumbLd(crumbs), faqLd(faqs)]} />
+      <JsonLd
+        data={[
+          webPageLd({
+            name: "Request a Quote",
+            description: "Submit a request for quote for aircraft or turbine engine spare parts.",
+            path: "/request-a-quote",
+          }),
+          breadcrumbLd(crumbs),
+          faqLd(faqs),
+        ]}
+      />
     </>
   );
 }

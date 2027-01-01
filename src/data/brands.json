@@ -15,7 +15,7 @@
       "Compressors & Pumps",
       "Aircraft Spare Parts"
     ],
-    "description": "Genuine and OEM-equivalent GE spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "GE part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "ge",
     "aliases": [
       "GE Aviation",
@@ -47,7 +47,7 @@
       "Instrumentation",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Flender spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Flender part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "flender",
     "aliases": [],
     "appCounts": {
@@ -75,7 +75,7 @@
       "Compressors & Pumps",
       "Aircraft Spare Parts"
     ],
-    "description": "Genuine and OEM-equivalent Pratt & Whitney spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Pratt & Whitney part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "pratt-whitney",
     "aliases": [
       "Pratt And Whitney"
@@ -100,7 +100,7 @@
       "Electrical & Motors",
       "Aircraft Spare Parts"
     ],
-    "description": "Genuine and OEM-equivalent Honeywell spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Honeywell part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "honeywell",
     "aliases": [
       "Honeywell Aerospace"
@@ -127,7 +127,7 @@
       "Piping & Fittings",
       "Seals, Filters & Consumables"
     ],
-    "description": "Genuine and OEM-equivalent ABB spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "ABB part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "abb",
     "aliases": [],
     "appCounts": {
@@ -154,7 +154,7 @@
       "Compressors & Pumps",
       "Turbine Parts"
     ],
-    "description": "Genuine and OEM-equivalent Woodward spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Woodward part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "woodward",
     "aliases": [],
     "appCounts": {
@@ -173,7 +173,7 @@
     "categories": [
       "Aircraft Spare Parts"
     ],
-    "description": "Turbine spare parts across multiple manufacturers, sourced and verified by AGO Aviation.",
+    "description": "Spare parts across multiple manufacturers for gas turbines, compressors and industrial plant. Availability, condition and documentation are confirmed by quotation.",
     "slug": "various",
     "aliases": [],
     "appCounts": {
@@ -195,7 +195,7 @@
       "Instrumentation",
       "Piping & Fittings"
     ],
-    "description": "Genuine and OEM-equivalent Allen-Bradley spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Allen-Bradley part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "allen-bradley",
     "aliases": [],
     "appCounts": {
@@ -221,7 +221,7 @@
       "Mechanical Power Transmission",
       "Compressors & Pumps"
     ],
-    "description": "Genuine and OEM-equivalent AMETEK spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "AMETEK part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "ametek",
     "aliases": [],
     "appCounts": {
@@ -248,7 +248,7 @@
       "Automation & Controls",
       "Instrumentation"
     ],
-    "description": "Genuine and OEM-equivalent Milton Roy spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Milton Roy part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "milton-roy",
     "aliases": [],
     "appCounts": {
@@ -274,7 +274,7 @@
       "Seals, Filters & Consumables",
       "Mechanical Power Transmission"
     ],
-    "description": "Genuine and OEM-equivalent Bently Nevada spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Bently Nevada part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "bently-nevada",
     "aliases": [
       "Bently Nevada (Baker Hughes)"
@@ -299,7 +299,7 @@
       "Instrumentation",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Atlas Copco spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Atlas Copco part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "atlas-copco",
     "aliases": [],
     "appCounts": {
@@ -324,7 +324,7 @@
       "Turbine Parts",
       "Compressors & Pumps"
     ],
-    "description": "Genuine and OEM-equivalent Swagelok spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Swagelok part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "swagelok",
     "aliases": [],
     "appCounts": {
@@ -346,7 +346,7 @@
       "Mechanical Power Transmission",
       "Electrical & Motors"
     ],
-    "description": "Genuine and OEM-equivalent AI-Tek spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "AI-Tek part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "ai-tek",
     "aliases": [
       "AI-Tek Instruments"
@@ -374,7 +374,7 @@
       "Compressors & Pumps",
       "Piping & Fittings"
     ],
-    "description": "Genuine and OEM-equivalent Siemens spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Siemens part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "siemens",
     "aliases": [
       "Siemens Energy"
@@ -397,7 +397,7 @@
       "Automation & Controls",
       "Instrumentation"
     ],
-    "description": "Genuine and OEM-equivalent Chint spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Chint part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "chint",
     "aliases": [],
     "appCounts": {
@@ -419,7 +419,7 @@
       "Seals, Filters & Consumables",
       "Electrical & Motors"
     ],
-    "description": "Genuine and OEM-equivalent ITT Goulds spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "ITT Goulds part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "itt-goulds",
     "aliases": [],
     "appCounts": {
@@ -440,7 +440,7 @@
       "Instrumentation",
       "Mechanical Power Transmission"
     ],
-    "description": "Genuine and OEM-equivalent Metso spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Metso part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "metso",
     "aliases": [],
     "appCounts": {
@@ -457,7 +457,7 @@
     "count": 100,
     "group": "Turbines & Power Generation",
     "categories": [],
-    "description": "Genuine and OEM-equivalent Alstom spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Alstom part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "alstom",
     "aliases": [
       "Alstom Power"
@@ -475,7 +475,7 @@
     "count": 100,
     "group": "Turbines & Power Generation",
     "categories": [],
-    "description": "Genuine and OEM-equivalent Solar Turbines spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Solar Turbines part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "solar-turbines",
     "aliases": [
       "Solar Turbines (CAT)"
@@ -493,7 +493,7 @@
     "count": 99,
     "group": "Turbines & Power Generation",
     "categories": [],
-    "description": "Genuine and OEM-equivalent Ansaldo Energia spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Ansaldo Energia part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "ansaldo-energia",
     "aliases": [],
     "appCounts": {
@@ -512,7 +512,7 @@
       "Compressors & Pumps",
       "Mechanical Power Transmission"
     ],
-    "description": "Genuine and OEM-equivalent Allweiler spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Allweiler part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "allweiler",
     "aliases": [
       "Circor"
@@ -535,7 +535,7 @@
       "Seals, Filters & Consumables",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Baldor spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Baldor part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "baldor",
     "aliases": [],
     "appCounts": {
@@ -557,7 +557,7 @@
       "Seals, Filters & Consumables",
       "Instrumentation"
     ],
-    "description": "Genuine and OEM-equivalent Gutor spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Gutor part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "gutor",
     "aliases": [],
     "appCounts": {
@@ -577,7 +577,7 @@
       "Automation & Controls",
       "Instrumentation"
     ],
-    "description": "Genuine and OEM-equivalent GE Fanuc spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "GE Fanuc part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "ge-fanuc",
     "aliases": [],
     "appCounts": {
@@ -598,7 +598,7 @@
       "Valves & Actuators",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Qualitrol spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Qualitrol part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "qualitrol",
     "aliases": [],
     "appCounts": {
@@ -619,7 +619,7 @@
       "Turbine Parts",
       "Compressors & Pumps"
     ],
-    "description": "Genuine and OEM-equivalent Rosemount spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Rosemount part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "rosemount",
     "aliases": [],
     "appCounts": {
@@ -639,7 +639,7 @@
       "Turbine Parts",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Fanuc spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Fanuc part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "fanuc",
     "aliases": [],
     "appCounts": {
@@ -660,7 +660,7 @@
       "Compressors & Pumps",
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Aerodyne Controls spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Aerodyne Controls part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "aerodyne-controls",
     "aliases": [
       "Circor"
@@ -682,7 +682,7 @@
       "Instrumentation",
       "Piping & Fittings"
     ],
-    "description": "Genuine and OEM-equivalent Panametrics spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Panametrics part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "panametrics",
     "aliases": [],
     "appCounts": {
@@ -701,7 +701,7 @@
     "categories": [
       "Valves & Actuators"
     ],
-    "description": "Genuine and OEM-equivalent Leslie Controls spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Leslie Controls part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "leslie-controls",
     "aliases": [],
     "appCounts": {
@@ -720,7 +720,7 @@
     "categories": [
       "Seals, Filters & Consumables"
     ],
-    "description": "Genuine and OEM-equivalent AAF spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "AAF part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "aaf",
     "aliases": [],
     "appCounts": {
@@ -739,7 +739,7 @@
     "categories": [
       "Valves & Actuators"
     ],
-    "description": "Genuine and OEM-equivalent Jamesbury spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Jamesbury part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "jamesbury",
     "aliases": [],
     "appCounts": {
@@ -759,7 +759,7 @@
       "Automation & Controls",
       "Aircraft Spare Parts"
     ],
-    "description": "Genuine and OEM-equivalent Airpax spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Airpax part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "airpax",
     "aliases": [],
     "appCounts": {
@@ -778,7 +778,7 @@
     "categories": [
       "Instrumentation"
     ],
-    "description": "Genuine and OEM-equivalent Dynalco spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Dynalco part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "dynalco",
     "aliases": [],
     "appCounts": {
@@ -797,7 +797,7 @@
     "categories": [
       "Automation & Controls"
     ],
-    "description": "Genuine and OEM-equivalent Vicor spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Vicor part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "vicor",
     "aliases": [],
     "appCounts": {
@@ -816,7 +816,7 @@
     "categories": [
       "Compressors & Pumps"
     ],
-    "description": "Genuine and OEM-equivalent Zenith Pumps spare parts for gas turbines, compressors and industrial plant, sourced and verified by AGO Aviation.",
+    "description": "Zenith Pumps part numbers for gas turbines, compressors and industrial plant. Listings are reference records; availability, condition and documentation are confirmed by quotation.",
     "slug": "zenith-pumps",
     "aliases": [],
     "appCounts": {

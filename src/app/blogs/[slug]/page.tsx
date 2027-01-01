@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteButton } from "@/components/QuoteButton";
 import { formatDate, getPost, posts } from "@/lib/blog";
 import { categories } from "@/lib/products";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata, clampDescription, clampTitle } from "@/lib/seo";
 import { SITE, absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -15,11 +15,15 @@ export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
   if (!post) return {};
+  const fullTitle = `${post.title} | ${SITE.name}`;
   return buildMetadata({
-    title: `${post.title} | ${SITE.name}`,
-    description: post.description,
+    title: fullTitle.length <= 60 ? fullTitle : clampTitle(post.title, 60),
+    description: clampDescription(post.description),
     path: `/blogs/${post.slug}`,
-    keywords: [post.title, post.category, "aviation parts procurement"],
+    keywords: [post.title, post.category, "aviation parts procurement", "aircraft parts sourcing"],
+    ogType: "article",
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
   });
 }
 
@@ -118,11 +122,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             "@type": "Article",
             headline: post.title,
             description: post.description,
+            image: [absoluteUrl("/og-default.png")],
+            articleSection: post.category,
             datePublished: post.publishedAt,
             dateModified: post.updatedAt,
-            mainEntityOfPage: absoluteUrl(path),
-            author: { "@type": "Organization", name: SITE.name },
-            publisher: { "@type": "Organization", name: SITE.name },
+            timeRequired: `PT${post.readingMinutes}M`,
+            mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
+            author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+            publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") } },
           },
         ]}
       />

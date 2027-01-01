@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -28,7 +28,7 @@ import {
   Zap,
 } from "lucide-react";
 import { QuoteButton } from "@/components/QuoteButton";
-import { SITE, formattedAddress } from "@/lib/site";
+import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 import { useDispatch, useSelector } from "react-redux";
 import { setMobileNav } from "@/store";
 import type { RootState } from "@/store";
@@ -79,12 +79,12 @@ const MEGA_TABS: MegaTab[] = [
     label: "Parts by Manufacturer",
     heading: "PARTS BY MANUFACTURER",
     items: [
-      { title: "GE & GE Aviation", desc: "LM-series, Frame turbines & aero-derivative spares", href: "/categories/turbine-engine-components?brand=ge-aviation", icon: "fan" },
-      { title: "Pratt & Whitney", desc: "Turbine blades, actuators, seals & engine hardware", href: "/categories/turbine-engine-components?brand=pratt-and-whitney", icon: "plane" },
-      { title: "Honeywell", desc: "Avionics, sensors, transmitters & control systems", href: "/categories/avionics-components?brand=honeywell", icon: "cpu" },
-      { title: "Woodward", desc: "Fuel controls, governors, actuators & I/O modules", href: "/categories/avionics-components?brand=woodward", icon: "settings" },
-      { title: "Flender & Milton Roy", desc: "Gearboxes, couplings, bearings & metering pumps", href: "/categories/engine-accessories?brand=flender", icon: "wrench" },
-      { title: "View All Brands", desc: "Browse 30+ OEM and industrial manufacturers", href: "/brands", icon: "layers" },
+      { title: "GE & GE Aviation", desc: "LM-series, Frame turbines & aero-derivative spares", href: "/brands/ge", icon: "fan" },
+      { title: "Pratt & Whitney", desc: "Turbine blades, actuators, seals & engine hardware", href: "/brands/pratt-whitney", icon: "plane" },
+      { title: "Honeywell", desc: "Avionics, sensors, transmitters & control systems", href: "/brands/honeywell", icon: "cpu" },
+      { title: "Woodward", desc: "Fuel controls, governors, actuators & I/O modules", href: "/brands/woodward", icon: "settings" },
+      { title: "Flender & Milton Roy", desc: "Gearboxes, couplings, bearings & metering pumps", href: "/brands/flender", icon: "wrench" },
+      { title: "View All Brands", desc: "Browse 680+ OEM and industrial manufacturers", href: "/brands", icon: "layers" },
     ],
   },
   {
@@ -153,6 +153,18 @@ export function Navbar({ categories }: { categories: Cat[] }) {
     setMega(false);
   };
 
+  useEffect(() => {
+    if (!mega && !mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMega(false);
+        dispatch(setMobileNav(false));
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mega, mobileOpen, dispatch]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-line bg-white/95 backdrop-blur-md">
       <div className="bg-navy text-xs text-white/85">
@@ -164,7 +176,7 @@ export function Navbar({ categories }: { categories: Cat[] }) {
             </span>
             <a href={`tel:${SITE.contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-1.5 font-medium hover:text-amber">
               <Phone className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
-              <span>{SITE.contact.phone}</span>
+              <span>{formattedPhone()}</span>
             </a>
           </div>
           <a href={`mailto:${SITE.contact.email}`} className="inline-flex items-center gap-1.5 font-medium hover:text-amber">

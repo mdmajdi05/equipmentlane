@@ -10,10 +10,16 @@ import { absoluteUrl } from "@/lib/site";
 
 const page = PAGES.resources;
 export const metadata = buildMetadata({
-  title: "Blogs & Procurement Guides | EquipmentLane",
+  title: "Aviation Parts Procurement Blog | EquipmentLane",
   description: page.metaDescription,
   path: "/blogs",
-  keywords: ["aviation parts procurement guides", "aircraft parts RFQ tips", "aircraft spare parts documentation", "aviation procurement resources"],
+  keywords: [
+    "aviation parts procurement guides",
+    "aircraft parts RFQ tips",
+    "aircraft spare parts documentation",
+    "aviation procurement resources",
+    "aircraft parts blog",
+  ],
 });
 
 export default function BlogsPage() {

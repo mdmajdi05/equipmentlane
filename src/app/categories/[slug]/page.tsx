@@ -9,6 +9,7 @@ import { ProductCatalogClient } from "@/components/ProductCatalogClient";
 import { QuoteButton } from "@/components/QuoteButton";
 import {
   categories,
+  getBrand,
   getCategory,
   getProductBySlug,
   getProductsByCategory,
@@ -17,9 +18,12 @@ import {
 import {
   breadcrumbLd,
   buildMetadata,
+  clampDescription,
+  clampTitle,
   collectionLd,
   faqLd,
   productLd,
+  webPageLd,
 } from "@/lib/seo";
 import { categoryFaqs, productFaqs } from "@/content/pages";
 
@@ -35,15 +39,33 @@ export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
 }
 
+function categoryFaqList(cat: NonNullable<ReturnType<typeof getCategory>>) {
+  return categoryFaqs(
+    cat.name,
+    (cat.faqs ?? []).map(([q, a]) => ({ q, a })),
+  );
+}
+
+function specLabel(label: string) {
+  return label
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/^\w/, (c) => c.toUpperCase());
+}
+
 export async function generateMetadata({ params, searchParams }: Props) {
   const { slug } = await params;
   const cat = getCategory(slug);
   if (cat) {
     const { page } = await searchParams;
     const n = Math.max(1, Number(page) || 1);
+    const baseName = /(parts|spares|components|accessories|consumables)$/i.test(cat.name)
+      ? cat.name
+      : `${cat.name} Parts`;
+    const countText = cat.partCount && cat.partCount > 0 ? `Browse ${cat.partCount.toLocaleString("en-US")} listed part numbers. ` : "";
     return buildMetadata({
-      title: `${cat.name} | Request a Quote`.slice(0, 60),
-      description: `${cat.short} Browse listed part numbers and request a quote with your quantity and condition needs.`.slice(0, 160),
+      title: clampTitle(n > 1 ? `${baseName} — Page ${n} | Request a Quote` : `${baseName} | Request a Quote`),
+      description: clampDescription(`${cat.short} ${countText}Request a quote with your quantity and condition needs.`),
       path: n > 1 ? `/categories/${cat.slug}?page=${n}` : `/categories/${cat.slug}`,
       keywords: [`${cat.name} parts`, `${cat.name} spare parts`, "aircraft and turbine parts catalogue"],
     });
@@ -51,9 +73,12 @@ export async function generateMetadata({ params, searchParams }: Props) {
 
   const p = await getProductBySlug(slug);
   if (!p) return {};
+  const fullTitle = `${p.mpn} — ${p.name} | Request a Quote`;
   return buildMetadata({
-    title: `${p.mpn} ${p.name} | Request a Quote`.slice(0, 60),
-    description: `Request a quote for part ${p.mpn} (${p.name}). Availability, condition and documentation are confirmed in writing.`.slice(0, 160),
+    title: fullTitle.length <= 60 ? fullTitle : clampTitle(`${p.mpn} — ${p.name}`, 60),
+    description: clampDescription(
+      `Request a quote for ${p.name} (part ${p.mpn})${p.manufacturer ? ` by ${p.manufacturer}` : ""}. Availability, condition and release documentation are confirmed in writing.`,
+    ),
     path: `/categories/${p.slug}`,
     ...(!p.sample
       ? { keywords: [p.name, p.mpn, p.category, ...(p.manufacturer ? [p.manufacturer] : [])] }
@@ -82,7 +107,8 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
       types: typeList,
     });
 
-    const faqs = categoryFaqs(cat.name);
+    const faqs = categoryFaqList(cat);
+    const categoryIntro = cat.intro ?? cat.longDescription?.[0];
     const crumbs = [
       { name: "Home", path: "/" },
       { name: "Categories", path: "/categories" },
@@ -106,8 +132,16 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
                       {cat.group}
                     </span>
                   )}
+                  {typeof cat.partCount === "number" && cat.partCount > 0 && (
+                    <span className="rounded-full border border-slate-line bg-white px-3 py-1 text-xs font-semibold text-navy">
+                      {cat.partCount.toLocaleString("en-US")} listed parts
+                    </span>
+                  )}
                 </div>
                 <p className="mt-3 max-w-2xl text-base text-slate-muted md:text-lg">{cat.short}</p>
+                {categoryIntro && (
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-ink/80">{categoryIntro}</p>
+                )}
                 {cat.subcategories.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     {cat.subcategories.slice(0, 6).map((sub, i) => (
@@ -155,6 +189,11 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
               `/categories/${cat.slug}`,
               products.map((p) => ({ name: p.name, path: `/categories/${p.slug}` })),
             ),
+            webPageLd({
+              name: `${cat.name} parts`,
+              description: cat.short,
+              path: `/categories/${cat.slug}`,
+            }),
             faqLd(faqs),
           ]}
         />
@@ -170,8 +209,12 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
     name: p.category,
   };
   const partType = p.type || parentCat.name;
+  const brand = p.manufacturerSlug ? getBrand(p.manufacturerSlug) : undefined;
   const related = await getRelatedProducts(p);
-  const faqs = productFaqs(p.name, p.mpn, partType);
+  const faqs = productFaqs(p.name, p.mpn, partType, {
+    manufacturer: p.manufacturer,
+    specifications: p.specifications,
+  });
   const path = `/categories/${p.slug}`;
   const crumbs = [
     { name: "Home", path: "/" },
@@ -195,11 +238,19 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
                 <span className="text-slate-muted">
                   Part number / MPN: <span className="font-mono font-semibold text-navy">{p.mpn}</span>
                 </span>
-                {p.manufacturer && (
-                  <span className="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-navy">
-                    {p.manufacturer}
-                  </span>
-                )}
+                {p.manufacturer &&
+                  (brand ? (
+                    <Link
+                      href={`/brands/${brand.slug}`}
+                      className="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+                    >
+                      {p.manufacturer}
+                    </Link>
+                  ) : (
+                    <span className="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-navy">
+                      {p.manufacturer}
+                    </span>
+                  ))}
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600">
                   <Clock className="h-3.5 w-3.5" />
                   Available on request
@@ -225,9 +276,9 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
           {p.specifications.length ? (
             <dl className="divide-y divide-slate-line rounded-2xl border border-slate-line bg-white px-5">
               {p.specifications.map((s) => (
-                <div key={s.label} className="grid grid-cols-3 gap-4 py-3 text-sm">
-                  <dt className="font-medium capitalize text-navy">{s.label}</dt>
-                  <dd className="col-span-2 text-slate-ink">{s.value}</dd>
+                <div key={s.label} className="grid grid-cols-1 gap-1 py-3 text-sm sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-medium text-navy">{specLabel(s.label)}</dt>
+                  <dd className="text-slate-ink sm:col-span-2">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -282,7 +333,14 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
             mpn: p.mpn,
             manufacturer: p.manufacturer,
             path,
-            description: `${partType} item, part number ${p.mpn}. Quotation required for availability and terms.`,
+            description: `${partType}${p.manufacturer ? ` by ${p.manufacturer}` : ""}, part number ${p.mpn}. Reference listing with quotation required for availability, condition and terms.`,
+            category: parentCat.name,
+            specifications: p.specifications,
+          }),
+          webPageLd({
+            name: `${p.name} — ${p.mpn}`,
+            description: `Part number ${p.mpn}${p.manufacturer ? ` by ${p.manufacturer}` : ""} in ${parentCat.name}. Request a quote for availability and terms.`,
+            path,
           }),
           faqLd(faqs),
         ]}

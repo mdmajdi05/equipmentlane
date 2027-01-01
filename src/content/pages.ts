@@ -17,11 +17,11 @@ export const PAGES: Record<string, PageContent> = {
   about: {
     path: "/about-us",
     metaTitle: "About EquipmentLane | Aviation Parts Sourcing Partner",
-    metaDescription: "EquipmentLane handles aviation spare parts requests by quotation. See how we work with buyers, what we confirm before quoting, and how to start a request.",
+    metaDescription: "Aviation parts sourcing by quotation: see how EquipmentLane handles aircraft spare part requests, what we confirm before quoting and how to start.",
     keywords: ["aviation parts sourcing", "aircraft spare parts procurement", "aviation parts quotation", "EquipmentLane"],
-    h1: "About EquipmentLane",
+    h1: "Aviation Parts Sourcing by Quotation",
     schemaType: "AboutPage",
-    intro: "EquipmentLane is a quotation-based sourcing website for aircraft and engine spare parts. Buyers send a part number and quantity; our sales team responds with availability, condition and commercial terms.",
+    intro: "EquipmentLane is a quotation-based sourcing website for aircraft and engine spare parts. Our aviation parts sourcing process starts with your part number and quantity; our sales team responds with availability, condition and commercial terms.",
     sections: [
       {
         heading: "How we work",
@@ -77,10 +77,10 @@ export const PAGES: Record<string, PageContent> = {
   quality: {
     path: "/quality-compliance",
     metaTitle: "Quality and Compliance | Aviation Parts Documentation",
-    metaDescription: "How EquipmentLane approaches part traceability, condition and release documentation in aviation spare parts quotations. Confirmed per part, never assumed.",
+    metaDescription: "Aviation parts documentation explained: how EquipmentLane treats traceability, condition and release certificates in every written quotation.",
     keywords: ["aviation parts documentation", "aircraft part traceability", "FAA 8130-3", "EASA Form 1", "aviation parts compliance"],
-    h1: "Quality and Compliance",
-    intro: "In aviation, a part is only as useful as its paperwork. This page explains what documentation buyers commonly ask for and how we treat it in quotations.",
+    h1: "Quality, Compliance and Aviation Parts Documentation",
+    intro: "In aviation, a part is only as useful as its paperwork. This aviation parts documentation guide explains what buyers commonly ask for and how we treat traceability, condition and release certificates in quotations.",
     sections: [
       { heading: "What is traceability and why does it matter?", body: ["Traceability is the documented chain linking a part to its origin and maintenance history. Operators and repair stations use it to show that a component is acceptable for installation under their approvals."] },
       { heading: "Common release documents", body: ["Buyers commonly ask for an EASA Form 1, an FAA Form 8130-3, or a certificate of conformity depending on the part and its condition. Which document applies depends on the part's status and the buyer's approvals, so we list what is available in each quotation."] },
@@ -101,17 +101,17 @@ export const PAGES: Record<string, PageContent> = {
     keywords: ["contact aircraft parts supplier", "aviation parts quote", "aircraft spare parts availability", "EquipmentLane contact"],
     h1: "Contact Our Sales Team",
     schemaType: "ContactPage",
-    intro: "The fastest way to reach us is a request for quote with the part number and quantity. For general questions, email the sales team.",
+    intro: "The fastest way to reach us is a request for quote with the part number and quantity. For general questions, email sales@equipmentlane.com or call +1 (713) 766-0381.",
     sections: [
       { heading: "Email", body: ["sales@equipmentlane.com"] },
       { heading: "What to include", body: ["Part number or MPN, quantity, required condition, the documentation you need, the aircraft or engine type, and the delivery country. The more precise the part number, the faster we can respond."] },
     ],
     faqs: [
-      { q: "How do I contact EquipmentLane?", a: "Email sales@equipmentlane.com or submit the Request a Quote form." },
-      { q: "How quickly will I get a reply?", a: "Response times are not guaranteed on this site. State any urgency in your message and the sales team will respond accordingly." },
-      { q: "Can I send technical drawings or documents?", a: "The quote form does not take file uploads. Email drawings or documents to sales@equipmentlane.com after sending your request." },
-      { q: "Do you handle inquiries other than quotes?", a: "Yes. Choose Product Information, Availability, Technical Specification or General Inquiry in the form." },
-      { q: "Is there a phone number?", a: "A verified phone number is not published yet. Please use email or the quote form." },
+      { q: "How do I contact EquipmentLane?", a: "Email sales@equipmentlane.com, call +1 (713) 766-0381, or submit the Request a Quote form with your part number and quantity." },
+      { q: "How quickly will I get a reply?", a: "Response times are not guaranteed on this site. State any urgency or AOG need in your message and the sales team will prioritise accordingly." },
+      { q: "Can I send technical drawings or documents?", a: "The quote form does not take file uploads. Email drawings, photos or part lists to sales@equipmentlane.com and reference your request." },
+      { q: "Do you handle inquiries other than quotes?", a: "Yes. Choose Product Information, Product Availability, Technical Specification or General Inquiry in the quote form." },
+      { q: "Is there a phone number?", a: "Yes. Call +1 (713) 766-0381 or email sales@equipmentlane.com. For formal RFQs, the written form keeps part numbers and quantities on record." },
     ],
   },
   brands: {
@@ -123,7 +123,7 @@ export const PAGES: Record<string, PageContent> = {
     intro: "Manufacturer names appear on this site only to identify a part number. They do not imply an authorization, partnership or endorsement.",
     sections: [
       { heading: "OEM and alternate part numbers", body: ["An OEM part number is assigned by the original manufacturer. Many parts also have alternates, such as interchangeable numbers or approved replacement parts. Whether an alternate is acceptable depends on your approvals, so send the numbers your technical records allow."] },
-      { heading: "Requesting a specific manufacturer", body: ["Name the manufacturer in your request. The quotation will state what can be sourced for that brand and under what condition. A verified manufacturer list will be published here when documented."] },
+      { heading: "Requesting a specific manufacturer", body: ["Name the manufacturer in your request. The quotation will state what can be sourced for that brand and under what condition. The index below lists manufacturer names that appear on listed part numbers; it is a reference directory, not a statement of authorization or partnership."] },
     ],
     faqs: [
       { q: "Is EquipmentLane an authorized dealer for any brand?", a: "No authorization is claimed on this site. Brand names identify part numbers only." },
@@ -171,22 +171,37 @@ export const PAGES: Record<string, PageContent> = {
   },
 };
 
-export function categoryFaqs(name: string): FAQ[] {
-  return [
-    { q: `How do I request a quote for ${name.toLowerCase()}?`, a: `Open any ${name.toLowerCase()} listing and choose Request a Quote, or use the main quote form with your part number and quantity.` },
-    { q: `Are prices shown for ${name.toLowerCase()}?`, a: "No. Pricing depends on part number, condition, quantity and documentation, and is provided in a written quotation." },
-    { q: `Can I search ${name.toLowerCase()} by part number?`, a: "Part numbers appear on each listing. If yours is not listed, send it anyway; the catalogue is a reference, not a complete stock list." },
-    { q: "What documentation can accompany these parts?", a: "That depends on the specific part and its condition. State the release document you need in your request and the quotation will confirm what is available." },
-    { q: `Can I request several ${name.toLowerCase()} at once?`, a: "Yes. Use the Bulk Order inquiry type and list part numbers and quantities in the message, or email a spreadsheet to the sales team." },
+export function categoryFaqs(name: string, specific: FAQ[] = []): FAQ[] {
+  const generic: FAQ[] = [
+    { q: `How do I request a quote for ${name} parts?`, a: `Open any ${name} listing and choose Request a Quote, or use the main quote form with your part number, quantity and required condition.` },
+    { q: `Are prices shown for ${name}?`, a: "No. Price depends on the exact part number, condition, quantity and release documentation, so it is stated in a written quotation." },
+    { q: `Can I search ${name} by part number?`, a: "Part numbers appear on each listing, and you can filter or search within the category. If your number is not listed, send it anyway; the catalogue is a reference, not a live stock list." },
+    { q: "What documentation can accompany these parts?", a: "That depends on the part and its condition. Name the release document you need (for example FAA 8130-3, EASA Form 1 or a certificate of conformity) and the quotation will confirm what is available." },
+    { q: `Can I request several ${name} items at once?`, a: "Yes. Use the Bulk Order inquiry type and list part numbers and quantities in the message, or email a spreadsheet to sales@equipmentlane.com." },
   ];
+  const merged = [...specific];
+  for (const item of generic) {
+    if (merged.length >= 5) break;
+    if (!merged.some((m) => m.q === item.q)) merged.push(item);
+  }
+  return merged.slice(0, 5);
 }
 
-export function productFaqs(name: string, mpn: string, subcategory: string): FAQ[] {
+type ProductFaqContext = {
+  manufacturer?: string | null;
+  specifications?: { label: string; value: string }[];
+};
+
+export function productFaqs(name: string, mpn: string, subcategory: string, context: ProductFaqContext = {}): FAQ[] {
+  const specLines = (context.specifications ?? []).filter((s) => s.value).slice(0, 4);
+  const specSummary = specLines.length
+    ? `The listed reference data for this record includes ${specLines.map((s) => `${s.label.replace(/([A-Z])/g, " $1").toLowerCase()}: ${s.value}`).join("; ")}.`
+    : "No technical specifications are listed for this record yet.";
   return [
-    { q: `How do I get a quote for part number ${mpn}?`, a: `Choose Request a Quote on this page. The form is pre-filled with ${mpn}; add quantity, condition and documentation needs.` },
-    { q: `Is ${mpn} in stock?`, a: "Availability is not shown on this website. It is confirmed in writing in the quotation and can change." },
-    { q: `What are the specifications of ${name}?`, a: "Verified technical specifications have not been published for this listing. Ask for a Technical Specification inquiry and we will respond based on documented data." },
-    { q: `Which aircraft or engines use this ${subcategory.toLowerCase()} part?`, a: "Compatibility is not stated here. Confirm it against your illustrated parts catalogue or send the aircraft or engine type with your request." },
-    { q: "Can I ask for an alternate part number?", a: "Yes. List the alternates your approvals accept and the quotation will say what can be sourced." },
+    { q: `How do I get a quote for part number ${mpn}?`, a: `Choose Request a Quote on this page. The form is pre-filled with ${mpn}${context.manufacturer ? ` (${context.manufacturer})` : ""}; add quantity, required condition and release documentation needs.` },
+    { q: `Is ${mpn} in stock?`, a: "Availability is not shown on this website and is not guaranteed. It is confirmed in writing in the quotation and can change before an order is placed." },
+    { q: `What are the specifications of ${name}?`, a: `${specSummary} Confirm the revision and fitment against your illustrated parts catalogue, or send a Technical Specification inquiry and we will respond from documented data.` },
+    { q: `Which aircraft or engines use this ${subcategory.toLowerCase()} part?`, a: "Compatibility is not assumed on this page. Confirm it against your illustrated parts catalogue, or include your aircraft or engine type in the request so alternates and fitment can be checked." },
+    { q: "Can I ask for an alternate part number?", a: "Yes. List the alternates or cross-reference numbers your approvals accept and the quotation will state what can be sourced and documented." },
   ];
 }

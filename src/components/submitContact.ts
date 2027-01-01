@@ -17,6 +17,12 @@ export function submitContact(values: Record<string, unknown>) {
       .map(([key, value]) => `${key}: ${value}`)
       .join("\n"),
   });
-  window.location.assign(`https://mail.google.com/mail/?${params}`);
+  const url = `https://mail.google.com/mail/?${params}`;
+  const win = window.open(url, "_blank");
+  if (win) {
+    win.opener = null;
+  } else {
+    window.location.href = url;
+  }
   return { ok: true as const };
 }

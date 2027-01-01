@@ -3,62 +3,88 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    /* Slightly smaller root size scales the whole app down proportionally. */
+    font-size: 87.5%; /* 14px */
+  }
   body {
     @apply bg-white font-sans text-slate-ink antialiased;
     line-height: 1.65;
     overflow-x: clip;
     font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   h1, h2, h3, h4 {
     @apply font-display text-navy;
-    font-weight: 750;
-    line-height: 1.16;
-    letter-spacing: -0.035em;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
-  h1 { font-size: clamp(2.15rem, 1.2rem + 3.6vw, 4.05rem); font-weight: 800; }
-  h2 { font-size: clamp(1.6rem, 1.05rem + 1.9vw, 2.55rem); }
-  h3 { font-size: clamp(1.12rem, 1rem + 0.55vw, 1.42rem); }
+  h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.15rem); font-weight: 800; letter-spacing: -0.035em; }
+  h2 { font-size: clamp(1.4rem, 1.02rem + 1.4vw, 2.05rem); }
+  h3 { font-size: clamp(1rem, 0.94rem + 0.35vw, 1.18rem); }
+  p { text-wrap: pretty; }
   a { @apply transition-colors; text-underline-offset: 3px; }
-  :focus-visible { @apply outline outline-[3px] outline-offset-[3px] outline-amber; border-radius: 6px; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-[2px] outline-amber; border-radius: 6px; }
   ::selection { @apply bg-amber-100 text-navy-900; }
   img, svg { max-width: 100%; }
+  input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
 }
 
 @layer components {
-  .container-page { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
-  .section { padding-block: clamp(3rem, 2rem + 4.2vw, 6rem); }
+  .container-page { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1.5rem, 5vw, 4.5rem); }
+  .section { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-amber-600;
+  }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all;
-    min-height: 2.9rem;
-    padding: 0.72rem 1.25rem;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150;
+    min-height: 2.85rem;
+    padding: 0.7rem 1.25rem;
     font-size: 0.92rem;
     line-height: 1.2;
     cursor: pointer;
     text-decoration: none;
+    border: 1px solid transparent;
   }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; transform: none; }
   .btn-primary { @apply btn bg-amber text-navy-900 shadow-sm hover:bg-amber-600 hover:text-white; }
-  .btn-secondary { @apply btn border border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white; }
-  .btn-ghost-light { @apply btn border border-white/35 text-white hover:bg-white hover:text-navy; }
+  .btn-secondary { @apply btn border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white; }
+  .btn-ghost-light { @apply btn border-white/35 text-white hover:bg-white hover:text-navy; }
 
   .field {
-    @apply w-full rounded-xl border border-slate-line bg-white text-slate-ink transition-colors focus:border-steel focus:outline-none;
-    min-height: 3rem;
-    padding: 0.72rem 0.95rem;
+    @apply w-full rounded-xl border border-slate-line bg-white text-slate-ink transition-colors placeholder:text-slate-muted/70 focus:border-steel focus:outline-none focus:ring-4 focus:ring-steel/10;
+    min-height: 2.95rem;
+    padding: 0.7rem 0.95rem;
     font: inherit;
+    font-size: 0.92rem;
   }
   .field[aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
-  .label { @apply mb-1.5 block text-sm font-medium text-navy; }
+  .field[aria-invalid="true"]:focus { border-color: #dc2626; box-shadow: 0 0 0 4px rgb(220 38 38 / 0.12); }
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy; }
   .pn { font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; letter-spacing: -0.025em; }
 
-  .card-box { @apply rounded-2xl border border-slate-line bg-white shadow-sm transition-all hover:border-steel/40 hover:shadow-md; }
-  .prose-copy p { @apply mb-4 text-slate-ink/90; line-height: 1.75; max-width: 68ch; }
+  .card-box {
+    @apply rounded-2xl border border-slate-line bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-steel/40 hover:shadow-md;
+  }
+  .prose-copy { @apply text-[0.98rem] leading-7 text-slate-ink/90; }
+  .prose-copy p { @apply mb-4; line-height: 1.78; max-width: 68ch; }
   .prose-copy h2 { @apply mb-3 mt-10; }
   .prose-copy h3 { @apply mb-2 mt-6; }
+  .prose-copy ul:not([class]) { @apply mb-4 list-disc space-y-2 pl-6; }
+  .prose-copy ol:not([class]) { @apply mb-4 list-decimal space-y-2 pl-6; }
+  .prose-copy a:not([class]) { @apply font-medium text-steel underline decoration-steel/30 hover:text-amber-600; }
+  .prose-copy strong { @apply font-semibold text-navy; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,22 +99,17 @@
 
 /* Tablet and phone: tighter gutters, touch-friendly controls. */
 @media (max-width: 1023px) {
-  .container-page { padding-inline: clamp(1rem, 3.5vw, 2rem); }
+  .container-page { padding-inline: clamp(1.25rem, 4.5vw, 3rem); }
   .section { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
 }
 @media (max-width: 768px) {
-  .container-page { padding-inline: 1rem; }
+  .container-page { padding-inline: 1.5rem; }
   .section { padding-block: clamp(2.5rem, 8vw, 3.75rem); }
   .btn { min-height: 2.75rem; padding: 0.68rem 1.05rem; font-size: 0.9rem; }
   .field { min-height: 2.9rem; }
 }
 @media (max-width: 480px) {
-  .container-page { padding-inline: 0.875rem; }
+  .container-page { padding-inline: 1.25rem; }
   .section { padding-block: 2.25rem; }
   .btn { min-height: 2.7rem; padding: 0.65rem 0.95rem; font-size: 0.875rem; }
 }
-
-/* Laptop and desktop scaling (rem-based, so spacing scales with the root size). */
-@media (min-width: 1024px) and (max-width: 1535px) { html { font-size: 75%; } }
-@media (min-width: 1536px) { html { font-size: 106.25%; } }
-@media (min-width: 1920px) { html { font-size: 112.5%; } }

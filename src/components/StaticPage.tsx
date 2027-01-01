@@ -3,8 +3,7 @@ import { QuoteButton } from "@/components/QuoteButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd, faqLd } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { breadcrumbLd, faqLd, webPageLd } from "@/lib/seo";
 import type { PageContent } from "@/content/pages";
 
 export function StaticPage({ page, children }: { page: PageContent; children?: React.ReactNode }) {
@@ -42,7 +41,12 @@ export function StaticPage({ page, children }: { page: PageContent; children?: R
 
       <JsonLd
         data={[
-          { "@context": "https://schema.org", "@type": page.schemaType ?? "WebPage", name: page.h1, url: absoluteUrl(page.path), description: page.metaDescription },
+          webPageLd({
+            name: page.h1,
+            description: page.metaDescription,
+            path: page.path,
+            type: page.schemaType ?? "WebPage",
+          }),
           breadcrumbLd(crumbs),
           faqLd(page.faqs),
         ]}

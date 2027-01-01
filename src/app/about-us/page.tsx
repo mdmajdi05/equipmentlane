@@ -17,8 +17,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteButton } from "@/components/QuoteButton";
 import { PAGES } from "@/content/pages";
 import { getProductCount } from "@/lib/products";
-import { breadcrumbLd, buildMetadata, faqLd } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { breadcrumbLd, buildMetadata, faqLd, webPageLd } from "@/lib/seo";
 
 const page = PAGES.about;
 export const metadata = buildMetadata({
@@ -104,7 +103,7 @@ export default async function AboutUsPage() {
             <div className="grid grid-cols-2 gap-4">
               {/* <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
                 <p className="font-display text-2xl font-bold text-amber md:text-3xl">
-                  {totalProducts.toLocaleString()}+
+                  {totalProducts.toLocaleString("en-US")}
                 </p>
                 <p className="mt-1 text-xs font-medium text-white/75">Catalogued Part Numbers</p>
               </div> */}
@@ -243,13 +242,12 @@ export default async function AboutUsPage() {
 
       <JsonLd
         data={[
-          {
-            "@context": "https://schema.org",
-            "@type": page.schemaType ?? "AboutPage",
+          webPageLd({
             name: page.h1,
-            url: absoluteUrl(page.path),
             description: page.metaDescription,
-          },
+            path: page.path,
+            type: page.schemaType ?? "AboutPage",
+          }),
           breadcrumbLd(crumbs),
           faqLd(page.faqs),
         ]}

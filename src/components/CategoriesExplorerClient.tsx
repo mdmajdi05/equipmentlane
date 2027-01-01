@@ -16,6 +16,7 @@ export function CategoriesExplorerClient({
 }) {
   const [query, setQuery] = useState("");
   const [selectedGroup, setSelectedGroup] = useState<string>("All");
+  const [showAll, setShowAll] = useState(false);
 
   const groups = useMemo(() => {
     const set = new Set<string>();
@@ -47,9 +48,9 @@ export function CategoriesExplorerClient({
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {mainCategories.map((c,i) => (
+          {mainCategories.map((c) => (
             <Link
-              key={1000+i}
+              key={c.slug}
               href={`/categories/${c.slug}`}
               className="card-box group flex flex-col justify-between p-6"
             >
@@ -69,9 +70,12 @@ export function CategoriesExplorerClient({
                 {c.subcategories.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {c.subcategories.slice(0, 3).map((sub, i) => (
-                      <li key={`subcategory-${i}-${sub}`} className="truncate">
+                      <span
+                        key={`subcategory-${i}-${sub}`}
+                        className="max-w-full truncate rounded-md bg-mist px-2 py-0.5 text-[11px] font-medium text-slate-muted"
+                      >
                         {sub}
-                      </li>
+                      </span>
                     ))}
                   </div>
                 )}
@@ -92,8 +96,12 @@ export function CategoriesExplorerClient({
             <h2 className="mt-1">Turbine &amp; Engine Platforms</h2>
           </div>
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-muted" />
+            <label htmlFor="platform-search" className="sr-only">
+              Filter platforms and equipment
+            </label>
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-muted" aria-hidden="true" />
             <input
+              id="platform-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -110,6 +118,7 @@ export function CategoriesExplorerClient({
               <button
                 key={g}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedGroup(g)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${active
                   ? "bg-navy text-white shadow-sm"
@@ -122,35 +131,50 @@ export function CategoriesExplorerClient({
           })}
         </div>
 
-        {filteredPlatforms.length === 0 && query.trim() ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <article className="card-box flex flex-col justify-between p-5">
-              <div>
-                <div className="mb-4 flex h-24 items-center justify-center rounded-xl border border-slate-line/60 bg-gradient-to-br from-mist to-steel-100/40 text-navy">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm ring-1 ring-slate-line/60">
-                    <CategoryIcon name="package" className="h-6 w-6" />
+        {filteredPlatforms.length === 0 ? (
+          query.trim() ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <article className="card-box flex flex-col justify-between p-5">
+                <div>
+                  <div className="mb-4 flex h-24 items-center justify-center rounded-xl border border-slate-line/60 bg-gradient-to-br from-mist to-steel-100/40 text-navy">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm ring-1 ring-slate-line/60">
+                      <CategoryIcon name="package" className="h-6 w-6" />
+                    </div>
                   </div>
+                  <h3 className="text-base font-semibold text-navy line-clamp-2">{query.trim()}</h3>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-amber-600">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Available on request</span>
+                  </p>
                 </div>
-                <h3 className="text-base font-semibold text-navy line-clamp-2">{query.trim()}</h3>
-                <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-amber-600">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Available on request</span>
-                </p>
-              </div>
-              <div className="mt-4 border-t border-slate-line/60 pt-4">
-                <QuoteButton
-                  product={query.trim()}
-                  mpn={query.trim()}
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-amber py-2.5 text-xs font-semibold text-navy-900 shadow-sm transition-colors hover:bg-amber-600 hover:text-white"
-                >
-                  Quote
-                </QuoteButton>
-              </div>
-            </article>
-          </div>
+                <div className="mt-4 border-t border-slate-line/60 pt-4">
+                  <QuoteButton
+                    product={query.trim()}
+                    mpn={query.trim()}
+                    className="inline-flex w-full items-center justify-center rounded-xl bg-amber py-2.5 text-xs font-semibold text-navy-900 shadow-sm transition-colors hover:bg-amber-600 hover:text-white"
+                  >
+                    Quote
+                  </QuoteButton>
+                </div>
+              </article>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-slate-line bg-mist p-8 text-center">
+              <p className="text-sm text-navy">
+                No platforms are listed under “{selectedGroup}” yet.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedGroup("All")}
+                className="btn-secondary mt-4 !rounded-full"
+              >
+                Show all platforms
+              </button>
+            </div>
+          )
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPlatforms.slice(0, 36).map((c) => (
+            {(showAll || query.trim() ? filteredPlatforms : filteredPlatforms.slice(0, 36)).map((c) => (
               <Link
                 key={c.slug}
                 href={`/categories/${c.slug}`}
@@ -182,10 +206,19 @@ export function CategoriesExplorerClient({
             ))}
           </div>
         )}
-        {filteredPlatforms.length > 36 && (
-          <p className="mt-4 text-center text-xs text-slate-muted">
-            Showing 36 of {filteredPlatforms.length} matching platforms. Use the search box or group pills above to narrow down.
-          </p>
+        {filteredPlatforms.length > 36 && !query.trim() && (
+          <div className="mt-6 text-center">
+            <p className="mb-3 text-xs text-slate-muted">
+              Showing {(showAll ? filteredPlatforms.length : 36).toLocaleString("en-US")} of {filteredPlatforms.length} matching platforms. Use the search box or group pills above to narrow down.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className="btn-secondary !rounded-full"
+            >
+              {showAll ? "Show fewer platforms" : `Show all ${filteredPlatforms.length} platforms`}
+            </button>
+          </div>
         )}
       </div>
     </div>
