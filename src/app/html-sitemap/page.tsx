@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
@@ -10,7 +10,8 @@ export const metadata = buildMetadata({
   keywords: ["EquipmentLane sitemap", "aircraft parts pages", "aviation parts categories"],
 });
 
-export default function HtmlSitemap() {
+export default async function HtmlSitemap() {
+  const categories = await getCategories();
   return (
     <div className="container-page py-12">
       <h1>Sitemap</h1>

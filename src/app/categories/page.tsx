@@ -2,7 +2,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoriesExplorerClient } from "@/components/CategoriesExplorerClient";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
-import { categories, getProductCount, siteCategories } from "@/lib/products";
+import { getCategories, getProductCount, getSiteCategories } from "@/lib/products";
 import { breadcrumbLd, buildMetadata, collectionLd, faqLd, webPageLd, type FAQ } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -20,8 +20,14 @@ const faqs: FAQ[] = [
   { q: "Can I request parts from several categories together?", a: "Yes. Use the Bulk Order inquiry type and list the part numbers in the message, or email your list to the sales team." },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function CategoriesPage() {
-  const totalProducts = await getProductCount();
+  const [categories, siteCategories, totalProducts] = await Promise.all([
+    getCategories(),
+    getSiteCategories(),
+    getProductCount(),
+  ]);
   const crumbs = [{ name: "Home", path: "/" }, { name: "Categories", path: "/categories" }];
   return (
     <>

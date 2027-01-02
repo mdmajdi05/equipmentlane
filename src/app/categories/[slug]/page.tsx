@@ -8,7 +8,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProductCatalogClient } from "@/components/ProductCatalogClient";
 import { QuoteButton } from "@/components/QuoteButton";
 import {
-  categories,
   getBrand,
   getCategory,
   getProductBySlug,
@@ -32,14 +31,10 @@ type Props = {
   searchParams: Promise<{ page?: string; q?: string; brand?: string; brands?: string; types?: string }>;
 };
 
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 86400;
 
-export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
-}
-
-function categoryFaqList(cat: NonNullable<ReturnType<typeof getCategory>>) {
+function categoryFaqList(cat: NonNullable<Awaited<ReturnType<typeof getCategory>>>) {
   return categoryFaqs(
     cat.name,
     (cat.faqs ?? []).map(([q, a]) => ({ q, a })),
@@ -55,7 +50,7 @@ function specLabel(label: string) {
 
 export async function generateMetadata({ params, searchParams }: Props) {
   const { slug } = await params;
-  const cat = getCategory(slug);
+  const cat = await getCategory(slug);
   if (cat) {
     const { page } = await searchParams;
     const n = Math.max(1, Number(page) || 1);
@@ -89,7 +84,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
 
 export default async function CategoryOrProductPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const cat = getCategory(slug);
+  const cat = await getCategory(slug);
 
   if (cat) {
     const sp = await searchParams;
@@ -204,13 +199,16 @@ export default async function CategoryOrProductPage({ params, searchParams }: Pr
   const p = await getProductBySlug(slug);
   if (!p) notFound();
 
-  const parentCat = getCategory(p.categorySlug || p.category) ?? {
+  const [resolvedParentCat, brand, related] = await Promise.all([
+    getCategory(p.categorySlug || p.category),
+    p.manufacturerSlug ? getBrand(p.manufacturerSlug) : Promise.resolve(null),
+    getRelatedProducts(p),
+  ]);
+  const parentCat = resolvedParentCat ?? {
     slug: p.categorySlug || p.category,
     name: p.category,
   };
   const partType = p.type || parentCat.name;
-  const brand = p.manufacturerSlug ? getBrand(p.manufacturerSlug) : undefined;
-  const related = await getRelatedProducts(p);
   const faqs = productFaqs(p.name, p.mpn, partType, {
     manufacturer: p.manufacturer,
     specifications: p.specifications,

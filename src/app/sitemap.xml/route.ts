@@ -1,7 +1,7 @@
 import { SITEMAP_CHUNK_SIZE, absoluteUrl } from "@/lib/site";
 import { getSitemapChunkCount } from "@/lib/products";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const chunks = await getSitemapChunkCount(SITEMAP_CHUNK_SIZE);

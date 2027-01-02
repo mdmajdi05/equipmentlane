@@ -10,8 +10,8 @@ import { breadcrumbLd, buildMetadata, clampDescription, clampTitle, collectionLd
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 86400;
 
 function joinList(items: string[]) {
   if (items.length <= 1) return items[0] ?? "";
@@ -19,7 +19,7 @@ function joinList(items: string[]) {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
-function brandIntro(brand: NonNullable<ReturnType<typeof getBrand>>) {
+function brandIntro(brand: NonNullable<Awaited<ReturnType<typeof getBrand>>>) {
   const topCategories = brand.categoryFacets.slice(0, 3).map((c) => c.name);
   const topTypes = brand.typeFacets.slice(0, 4).map((t) => t.name);
   const parts: string[] = [];
@@ -36,7 +36,7 @@ function brandIntro(brand: NonNullable<ReturnType<typeof getBrand>>) {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const brand = getBrand(slug);
+  const brand = await getBrand(slug);
   if (!brand) return {};
   const topCategory = brand.categoryFacets[0]?.name;
   return buildMetadata({
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BrandPage({ params }: Props) {
   const { slug } = await params;
-  const brand = getBrand(slug);
+  const brand = await getBrand(slug);
   if (!brand) notFound();
 
   const groups = await getProductsForBrand(brand, 12);

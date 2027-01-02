@@ -24,6 +24,8 @@ COPY --from=build --chown=node:node /app/package-lock.json ./package-lock.json
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/next.config.mjs ./next.config.mjs
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/src/data/categories.js ./src/data/categories.js
+COPY --from=build --chown=node:node /app/src/data/brands.js ./src/data/brands.js
 COPY --from=build --chown=node:node /app/.next ./.next
 
 USER node

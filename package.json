@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "data:shard": "node scripts/shard-products.mjs"
+    "data:shard": "node scripts/shard-products.mjs",
+    "data:prune": "node scripts/prune-catalog.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.3",

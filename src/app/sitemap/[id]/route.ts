@@ -1,9 +1,9 @@
 import { SITEMAP_CHUNK_SIZE, absoluteUrl } from "@/lib/site";
-import { brands, categories, getSitemapChunkCount, getSlugChunk } from "@/lib/products";
+import { getBrands, getCategories, getSitemapChunkCount, getSlugChunk } from "@/lib/products";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { posts } from "@/lib/blog";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 function escapeXml(value: string) {
   return value
@@ -42,6 +42,7 @@ export async function GET(
 
   let urls: string[];
   if (chunkId === 0) {
+    const [categories, brands] = await Promise.all([getCategories(), getBrands()]);
     urls = [
       ...STATIC_ROUTES.map((r) => urlEntry(absoluteUrl(r.path), defaultLastmod, r.priority)),
       ...categories.map((c) => urlEntry(absoluteUrl(`/categories/${c.slug}`), defaultLastmod, 0.8)),

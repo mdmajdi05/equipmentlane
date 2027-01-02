@@ -20,7 +20,7 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { QuoteButton } from "@/components/QuoteButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import type { FAQ } from "@/lib/seo";
-import { categories } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export const metadata = { title: "Page not found", robots: { index: false, follow: true } };
@@ -99,7 +99,8 @@ const REQUEST_CHECKLIST = [
   },
 ];
 
-export default function NotFound() {
+export default async function NotFound() {
+  const categories = await getCategories();
   const addressText = formattedAddress();
   const mapQuery = encodeURIComponent(addressText);
 

@@ -10,7 +10,7 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { categories } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
@@ -21,14 +21,16 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Aviation Spare Parts by Quotation`, template: `%s | ${SITE.name}` },
   description: "Request quotes for aircraft and engine spare parts. Submit a part number and quantity and our sales team responds with availability and terms.",
   verification: {
-    google: "RomTd5_jopQKrny7fS7ZvZjgTXcPC6YxZlHnWYgZll8",
-    other: { "msvalidate.01": "49F1D9786DD0EE7E989DEA3F617D7A53" },
+    google: "ZvBHMiTLLxIR-H5lP-sEuqLMSZWPloosMePSZ5Mx8WU"
   },
 };
 
 export const viewport: Viewport = { themeColor: "#142D4E", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const categories = await getCategories();
   const navCategories = categories.map((c) => ({ slug: c.slug, name: c.name }));
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>

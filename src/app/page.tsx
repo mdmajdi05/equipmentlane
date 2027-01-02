@@ -29,7 +29,7 @@ import { QuoteButton } from "@/components/QuoteButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { buildMetadata, type FAQ, faqLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { categories, getBrand } from "@/lib/products";
+import { getBrand, getCategories } from "@/lib/products";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export const metadata = buildMetadata({
@@ -222,11 +222,15 @@ const TESTIMONIALS = [
 ];
 
 export default async function HomePage() {
+  const [categories, ...oems] = await Promise.all([
+    getCategories(),
+    ...SUPPORTED_OEMS.map((oem) => getBrand(oem.slug)),
+  ]);
   const addressText = formattedAddress();
   const mapQuery = encodeURIComponent(addressText);
   const phoneText = formattedPhone();
-  const supportedOems = SUPPORTED_OEMS.map((oem) => {
-    const brand = getBrand(oem.slug);
+  const supportedOems = SUPPORTED_OEMS.map((oem, index) => {
+    const brand = oems[index];
     const count = brand?.resolvedCount ?? brand?.count ?? 0;
     return { ...oem, partsCount: count.toLocaleString("en-US") };
   });

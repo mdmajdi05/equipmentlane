@@ -14,6 +14,16 @@ export type Product = {
   manufacturer: string | null;
   manufacturerSlug: string | null;
   specifications: ProductSpec[];
+  id?: string;
+  description?: string;
+  shortDescription?: string;
+  condition?: string;
+  nsn?: string;
+  cage?: string;
+  fsc?: string;
+  fsg?: string;
+  crossReferences?: string[];
+  tags?: string[];
   updatedAt?: string;
   sample?: boolean;
 };
@@ -49,6 +59,15 @@ export type BrandItem = {
   categories?: string[];
   description?: string;
   aliases?: string[];
+};
+
+export type BrandCategoryFacet = FacetItem & { facetSlugs: string[] };
+
+export type BrandWithStats = BrandItem & {
+  facetSlugs: string[];
+  categoryFacets: BrandCategoryFacet[];
+  typeFacets: FacetItem[];
+  resolvedCount: number;
 };
 
 export type IndustryItem = {

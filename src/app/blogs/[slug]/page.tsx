@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteButton } from "@/components/QuoteButton";
 import { formatDate, getPost, posts } from "@/lib/blog";
-import { categories } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 import { breadcrumbLd, buildMetadata, clampDescription, clampTitle } from "@/lib/seo";
 import { SITE, absoluteUrl } from "@/lib/site";
 
@@ -36,6 +36,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     { name: "Blogs", path: "/blogs" },
     { name: post.title, path },
   ];
+  const categories = await getCategories();
   const related = post.relatedCategorySlugs
     .map((s) => categories.find((c) => c.slug === s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));

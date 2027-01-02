@@ -1,10 +1,11 @@
 import { SITE, absoluteUrl, formattedPhone } from "@/lib/site";
-import { categories } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 import { posts } from "@/lib/blog";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const categories = await getCategories();
   const lines = [
     `# ${SITE.name}`,
     "",

@@ -103,18 +103,31 @@ for (const row of rows) {
 
   const typeName = String(pick(row, FIELD_KEYS.type) ?? catName).trim();
   const manufacturer = cleanMfr(pick(row, FIELD_KEYS.manufacturer));
+  const tags = Array.isArray(row.tags)
+    ? [...new Set(row.tags.filter((tag) => typeof tag === "string").map((tag) => tag.trim()).filter(Boolean))]
+    : [];
 
   products.push({
     slug,
     name: String(name).trim(),
     mpn: String(mpn).trim(),
     category: String(catName).trim(),
-    categorySlug: slugify(catName),
+    categorySlug: filled(row.categorySlug) ? String(row.categorySlug).trim() : slugify(catName),
     type: typeName,
     typeSlug: slugify(typeName),
     manufacturer,
     manufacturerSlug: manufacturer ? slugify(manufacturer) : null,
     specifications: [...idSpecs(row), ...normSpecs(pick(row, FIELD_KEYS.specifications))],
+    id: filled(row.id) ? String(row.id).trim() : undefined,
+    description: filled(row.description) ? String(row.description).trim() : undefined,
+    shortDescription: filled(row.shortDescription) ? String(row.shortDescription).trim() : undefined,
+    condition: filled(row.condition) ? String(row.condition).trim() : undefined,
+    nsn: filled(row.nsn) ? String(row.nsn).trim() : undefined,
+    cage: filled(row.cage) ? String(row.cage).trim() : undefined,
+    fsc: filled(row.fsc) ? String(row.fsc).trim() : undefined,
+    fsg: filled(row.fsg) ? String(row.fsg).trim() : undefined,
+    crossReferences: Array.isArray(row.crossReferences) ? row.crossReferences.filter((item) => typeof item === "string") : [],
+    tags,
     updatedAt: validDate(pick(row, FIELD_KEYS.updatedAt)),
     sample: false,
   });

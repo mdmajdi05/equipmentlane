@@ -1,7 +1,7 @@
 import { BrandsDirectory } from "@/components/BrandsDirectory";
 import { StaticPage } from "@/components/StaticPage";
 import { PAGES } from "@/content/pages";
-import { brands } from "@/lib/products";
+import { getBrands } from "@/lib/products";
 import { buildMetadata } from "@/lib/seo";
 
 const page = PAGES.brands;
@@ -9,7 +9,10 @@ export const metadata = buildMetadata({ title: page.metaTitle, description: page
 
 const GENERIC_DESCRIPTION = /part numbers\. Availability and documentation are confirmed by quote\.$/;
 
-export default function Page() {
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const brands = await getBrands();
   const directory = brands.map((b) => ({
     slug: b.slug,
     name: b.name,
