@@ -43,6 +43,12 @@ export function mailLinks({ subject = "Request for Quote", body = "" }: MailDraf
   };
 }
 
+export function gmailComposeUrl({ subject = "Request for Quote", body = "" }: MailDraft = {}) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&${q({ to: SALES_EMAIL, su: subject, body })}`;
+}
+
+export const salesEmailLink = gmailComposeUrl(quoteDraft());
+
 export function quoteDraft(product?: string, mpn?: string): Required<MailDraft> {
   const subject = product || mpn ? `RFQ: ${[product, mpn && `(${mpn})`].filter(Boolean).join(" ")}` : "Request for Quote";
   const body = [

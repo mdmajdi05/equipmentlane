@@ -30,6 +30,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { buildMetadata, type FAQ, faqLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { getBrand, getCategories } from "@/lib/products";
+import { salesEmailLink } from "@/lib/mail";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export const metadata = buildMetadata({
@@ -630,7 +631,9 @@ export default async function HomePage() {
                   </a>
 
                   <a
-                    href={`mailto:${SITE.contact.email}`}
+                    href={salesEmailLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-start gap-3.5 rounded-2xl border border-slate-line bg-mist/60 p-4 transition-colors hover:border-steel/40 hover:bg-mist"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-amber">

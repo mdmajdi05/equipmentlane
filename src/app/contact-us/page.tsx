@@ -6,6 +6,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { PAGES } from "@/content/pages";
 import { breadcrumbLd, buildMetadata, faqLd, webPageLd } from "@/lib/seo";
+import { salesEmailLink } from "@/lib/mail";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 const page = PAGES.contact;
@@ -53,7 +54,9 @@ export default function ContactUsPage() {
 
               <div className="mt-5 space-y-4">
                 <a
-                  href={`mailto:${SITE.contact.email}`}
+                  href={salesEmailLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-start gap-3.5 rounded-2xl border border-slate-line bg-mist/60 p-4 transition-colors hover:border-steel/40 hover:bg-mist"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-amber">

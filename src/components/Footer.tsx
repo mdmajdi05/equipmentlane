@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { QuoteButton } from "@/components/QuoteButton";
+import { salesEmailLink } from "@/lib/mail";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 export function Footer({ categories }: { categories: { slug: string; name: string }[] }) {
@@ -34,7 +35,7 @@ export function Footer({ categories }: { categories: { slug: string; name: strin
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
-              <a href={`mailto:${SITE.contact.email}`} className="text-white hover:text-amber">
+              <a href={salesEmailLink} target="_blank" rel="noopener noreferrer" className="text-white hover:text-amber">
                 {SITE.contact.email}
               </a>
             </li>

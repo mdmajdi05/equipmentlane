@@ -28,6 +28,7 @@ import {
   Zap,
 } from "lucide-react";
 import { QuoteButton } from "@/components/QuoteButton";
+import { salesEmailLink } from "@/lib/mail";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 import { useDispatch, useSelector } from "react-redux";
 import { setMobileNav } from "@/store";
@@ -179,7 +180,7 @@ export function Navbar({ categories }: { categories: Cat[] }) {
               <span>{formattedPhone()}</span>
             </a>
           </div>
-          <a href={`mailto:${SITE.contact.email}`} className="inline-flex items-center gap-1.5 font-medium hover:text-amber">
+          <a href={salesEmailLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium hover:text-amber">
             <Mail className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
             <span>{SITE.contact.email}</span>
           </a>

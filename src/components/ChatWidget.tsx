@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Bot, Mail, MapPin, Phone, PhoneCall, Send, X } from "lucide-react";
 import { openQuoteMenu } from "@/store";
-import { SALES_EMAIL } from "@/lib/mail";
+import { SALES_EMAIL, salesEmailLink } from "@/lib/mail";
 import { SITE, formattedAddress, formattedPhone } from "@/lib/site";
 
 type Cat = { slug: string; name: string; short: string };
@@ -119,7 +119,9 @@ export function ChatWidget({ categories }: { categories: Cat[] }) {
 
           <div className="space-y-3 p-4 text-sm">
             <a
-              href={`mailto:${SITE.contact.email}`}
+              href={salesEmailLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-start gap-3 rounded-xl border border-slate-line bg-mist/60 p-3 transition-colors hover:border-steel/40 hover:bg-mist"
             >
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
